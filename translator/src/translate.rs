@@ -42,6 +42,18 @@ pub struct Results {
     pub error_count: usize,
 }
 
+pub fn preserve_surrounding_whitespace(source: &str, translated: &str) -> String {
+    let leading_len = source.len() - source.trim_start().len();
+    let trailing_len = source.len() - source.trim_end().len();
+    if leading_len == source.len() {
+        return source.to_string();
+    }
+    let leading = &source[..leading_len];
+    let trailing = &source[source.len() - trailing_len..];
+    let trimmed_translated = translated.trim();
+    format!("{leading}{trimmed_translated}{trailing}")
+}
+
 /// Formats an error into a specific, actionable message.
 pub fn format_error(err: &anyhow::Error) -> String {
     let mut is_timeout = false;
@@ -134,6 +146,10 @@ pub async fn translate_text(
     target_lang: &str,
     model: Option<&str>,
 ) -> Result<String> {
+    if text.trim().is_empty() {
+        return Ok(text.to_string());
+    }
+
     let prompt = format!(
         "Translate the following software string into the target language. Do not include quotes, explanations, or backticks unless they exist in the original. Respond with *only* the raw translated text.\n\nTarget Language: {}\nOriginal text:\n{}",
         target_lang, text
@@ -186,7 +202,7 @@ pub async fn translate_text(
             "The returned text of the llama.cpp response is empty, maybe the context window is too small"
         ))
     } else {
-        Ok(sanitized.to_string())
+        Ok(preserve_surrounding_whitespace(text, sanitized))
     }
 }
 
@@ -800,7 +816,55 @@ mod tests {
         let result = translate_text(&client, &url, "Original", "de_DE", Some("test-model"))
             .await
             .unwrap();
-        assert_eq!(result, "Translated Code\n");
+        assert_eq!(result, "Translated Code");
+    }
+
+    #[test]
+    fn test_preserve_surrounding_whitespace() {
+        assert_eq!(preserve_surrounding_whitespace("Hello", "Hallo"), "Hallo");
+        assert_eq!(
+            preserve_surrounding_whitespace("  Hello world\n", "Hallo Welt"),
+            "  Hallo Welt\n"
+        );
+        assert_eq!(
+            preserve_surrounding_whitespace("  Hello world\n", "  Hallo Welt\n\n"),
+            "  Hallo Welt\n"
+        );
+        assert_eq!(
+            preserve_surrounding_whitespace("\tOpen ", "Öffnen"),
+            "\tÖffnen "
+        );
+        assert_eq!(preserve_surrounding_whitespace("   ", "anything"), "   ");
+        assert_eq!(preserve_surrounding_whitespace("", "anything"), "");
+    }
+
+    #[tokio::test]
+    async fn test_translate_text_preserves_surrounding_whitespace() {
+        let (url, _handle) = spawn_mock_server(|_req| {
+            (
+                200,
+                serde_json::json!({
+                    "choices": [{
+                        "message": {
+                            "content": "Text löschen"
+                        }
+                    }]
+                })
+                .to_string(),
+            )
+        })
+        .await;
+
+        let client = reqwest::Client::new();
+        let result = translate_text(&client, &url, "  Clear\n", "de_DE", None)
+            .await
+            .unwrap();
+        assert_eq!(result, "  Text löschen\n");
+
+        let empty_result = translate_text(&client, &url, "   ", "de_DE", None)
+            .await
+            .unwrap();
+        assert_eq!(empty_result, "   ");
     }
 
     #[tokio::test]

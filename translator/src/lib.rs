@@ -1,9 +1,9 @@
 mod translate;
 
 pub use translate::{
-    Results, format_error, process_ts, process_ts_file, process_ts_file_with_semaphore,
-    process_ts_file_with_semaphore_and_cancel, process_ts_with_semaphore,
-    process_ts_with_semaphore_and_cancel, translate_text,
+    Results, format_error, preserve_surrounding_whitespace, process_ts, process_ts_file,
+    process_ts_file_with_semaphore, process_ts_file_with_semaphore_and_cancel,
+    process_ts_with_semaphore, process_ts_with_semaphore_and_cancel, translate_text,
 };
 
 use clap::Parser;
