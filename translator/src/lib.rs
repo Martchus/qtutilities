@@ -1,9 +1,12 @@
 mod translate;
 
 pub use translate::{
-    Results, format_error, preserve_surrounding_whitespace, process_ts, process_ts_file,
-    process_ts_file_with_semaphore, process_ts_file_with_semaphore_and_cancel,
+    Engine, Results, TranslateConfig, format_error, normalize_language_code,
+    preserve_surrounding_whitespace, process_ts, process_ts_file,
+    process_ts_file_with_config_and_cancel, process_ts_file_with_semaphore,
+    process_ts_file_with_semaphore_and_cancel, process_ts_with_config_and_cancel,
     process_ts_with_semaphore, process_ts_with_semaphore_and_cancel, translate_text,
+    translate_text_with_config,
 };
 
 use clap::Parser;
@@ -16,22 +19,22 @@ use std::time::Duration;
 #[command(
     author,
     version,
-    about = "Translate Qt .ts files using a local llama.cpp server"
+    about = "Translate Qt .ts files using an LLM or translation service"
 )]
 pub struct Args {
     /// One or more Qt .ts files or directories to translate
     #[arg(required = true, num_args = 1..)]
     pub files: Vec<PathBuf>,
 
-    /// llama.cpp API URL (or any OpenAI compatible endpoint)
-    #[arg(
-        long,
-        short = 'u',
-        default_value = "http://localhost:8080/v1/chat/completions"
-    )]
-    pub url: String,
+    /// Translation engine to use
+    #[arg(long, short = 'e', default_value = "open-ai", value_enum)]
+    pub engine: Engine,
 
-    /// Model name to pass to the API (optional)
+    /// API URL (defaults to standard endpoint for the chosen engine)
+    #[arg(long, short = 'u')]
+    pub url: Option<String>,
+
+    /// Model name to pass to the API (optional, for OpenAI-compatible engines)
     #[arg(long, short = 'm')]
     pub model: Option<String>,
 
@@ -42,6 +45,19 @@ pub struct Args {
     /// Maximum number of concurrent translation requests to the API
     #[arg(long, short = 'c', default_value = "1")]
     pub concurrency: usize,
+}
+
+impl Args {
+    pub fn effective_url(&self) -> &str {
+        if let Some(url) = &self.url {
+            url.as_str()
+        } else {
+            match self.engine {
+                Engine::OpenAi => "http://localhost:8080/v1/chat/completions",
+                Engine::Google => "https://translate.googleapis.com/translate_a/single",
+            }
+        }
+    }
 }
 
 /// Recursively searches a directory for `*.ts` files.
@@ -107,6 +123,7 @@ pub async fn run_with_args_and_cancel(
     if args.timeout > 0 {
         builder = builder.timeout(Duration::from_secs(args.timeout));
     }
+    builder = builder.user_agent("Mozilla/5.0");
     let client = match builder.build() {
         Ok(c) => c,
         Err(e) => {
@@ -121,6 +138,12 @@ pub async fn run_with_args_and_cancel(
             let _ = writeln!(output, "Failed to collect files: {e}");
             return 1;
         }
+    };
+
+    let config = TranslateConfig {
+        engine: args.engine,
+        api_url: args.effective_url().to_string(),
+        model: args.model.clone(),
     };
 
     let semaphore = Arc::new(tokio::sync::Semaphore::new(args.concurrency));
@@ -146,11 +169,10 @@ pub async fn run_with_args_and_cancel(
                 break;
             }
             let mut writer = SimpleWriter(tx.clone());
-            let file_future = process_ts_file_with_semaphore_and_cancel(
+            let file_future = process_ts_file_with_config_and_cancel(
                 file,
                 &client,
-                &args.url,
-                args.model.as_deref(),
+                &config,
                 &mut writer,
                 Some(semaphore.clone()),
                 Some(cancel_rx.clone()),
@@ -233,8 +255,7 @@ pub async fn run_with_args_and_cancel(
 
     for (file_id, file) in files.into_iter().enumerate() {
         let client = client.clone();
-        let url = args.url.clone();
-        let model = args.model.clone();
+        let config = config.clone();
         let sem = Some(semaphore.clone());
         let file_tx = tx.clone();
         let file_cancel = cancel_rx.clone();
@@ -243,11 +264,10 @@ pub async fn run_with_args_and_cancel(
                 id: file_id,
                 tx: file_tx,
             };
-            let res = process_ts_file_with_semaphore_and_cancel(
+            let res = process_ts_file_with_config_and_cancel(
                 &file,
                 &client,
-                &url,
-                model.as_deref(),
+                &config,
                 &mut writer,
                 sem,
                 Some(file_cancel),
@@ -408,7 +428,9 @@ mod tests {
             args.files,
             vec![PathBuf::from("file1.ts"), PathBuf::from("file2.ts")]
         );
-        assert_eq!(args.url, "http://example.com/v1");
+        assert_eq!(args.engine, Engine::OpenAi);
+        assert_eq!(args.url.as_deref(), Some("http://example.com/v1"));
+        assert_eq!(args.effective_url(), "http://example.com/v1");
         assert_eq!(args.timeout, 45);
         assert_eq!(args.model.as_deref(), Some("qwen"));
         assert_eq!(args.concurrency, 4);
@@ -424,19 +446,34 @@ mod tests {
             "mistral",
             "-c",
             "8",
+            "-e",
+            "google",
         ])
         .unwrap();
+        assert_eq!(args_short.engine, Engine::Google);
         assert_eq!(args_short.timeout, 60);
-        assert_eq!(args_short.url, "http://other:8080/v1");
+        assert_eq!(args_short.url.as_deref(), Some("http://other:8080/v1"));
+        assert_eq!(args_short.effective_url(), "http://other:8080/v1");
         assert_eq!(args_short.concurrency, 8);
+
         let args_default = Args::try_parse_from(["translator", "file1.ts"]).unwrap();
+        assert_eq!(args_default.engine, Engine::OpenAi);
         assert_eq!(args_default.timeout, 60);
+        assert_eq!(args_default.url, None);
         assert_eq!(
-            args_default.url,
+            args_default.effective_url(),
             "http://localhost:8080/v1/chat/completions"
         );
         assert_eq!(args_default.model, None);
         assert_eq!(args_default.concurrency, 1);
+
+        let args_google = Args::try_parse_from(["translator", "file1.ts", "-e", "google"]).unwrap();
+        assert_eq!(args_google.engine, Engine::Google);
+        assert_eq!(args_google.url, None);
+        assert_eq!(
+            args_google.effective_url(),
+            "https://translate.googleapis.com/translate_a/single"
+        );
     }
 
     #[tokio::test]
@@ -444,7 +481,8 @@ mod tests {
         let mut output = Vec::new();
         let args = Args {
             files: vec![PathBuf::from("/nonexistent/file.ts")],
-            url: "http://localhost:8080".to_string(),
+            engine: Engine::OpenAi,
+            url: Some("http://localhost:8080".to_string()),
             model: None,
             timeout: 5,
             concurrency: 1,
@@ -492,7 +530,8 @@ mod tests {
         let mut output = Vec::new();
         let args = Args {
             files: vec![PathBuf::from("dummy.ts")],
-            url: "http://localhost:8080".to_string(),
+            engine: Engine::OpenAi,
+            url: Some("http://localhost:8080".to_string()),
             model: None,
             timeout: 5,
             concurrency: 0,
@@ -568,7 +607,8 @@ mod tests {
         let mut output = Vec::new();
         let args = Args {
             files: vec![temp_dir.clone()],
-            url,
+            engine: Engine::OpenAi,
+            url: Some(url),
             model: None,
             timeout: 5,
             concurrency: 2,
@@ -647,7 +687,8 @@ mod tests {
         let mut output = Vec::new();
         let args = Args {
             files: vec![file.clone()],
-            url,
+            engine: Engine::OpenAi,
+            url: Some(url),
             model: None,
             timeout: 5,
             concurrency: 1,
@@ -731,7 +772,8 @@ mod tests {
         let mut output = Vec::new();
         let args = Args {
             files: vec![file.clone()],
-            url,
+            engine: Engine::OpenAi,
+            url: Some(url),
             model: None,
             timeout: 5,
             concurrency: 1,
@@ -830,7 +872,8 @@ mod tests {
         let mut output = Vec::new();
         let args = Args {
             files: vec![file.clone()],
-            url,
+            engine: Engine::OpenAi,
+            url: Some(url),
             model: None,
             timeout: 5,
             concurrency: 2,

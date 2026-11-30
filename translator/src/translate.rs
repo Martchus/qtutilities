@@ -8,6 +8,54 @@ use std::path::Path;
 use std::sync::Arc;
 use tokio::sync::Semaphore;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, clap::ValueEnum, Serialize, Deserialize)]
+#[value(rename_all = "kebab-case")]
+pub enum Engine {
+    #[default]
+    #[value(alias = "openai", alias = "llama")]
+    OpenAi,
+    #[value(alias = "google-web")]
+    Google,
+}
+
+#[derive(Debug, Clone)]
+pub struct TranslateConfig {
+    pub engine: Engine,
+    pub api_url: String,
+    pub model: Option<String>,
+}
+
+impl TranslateConfig {
+    pub fn new(engine: Engine, api_url: impl Into<String>) -> Self {
+        Self {
+            engine,
+            api_url: api_url.into(),
+            model: None,
+        }
+    }
+}
+
+pub fn normalize_language_code(lang: &str) -> String {
+    let base = lang.split('@').next().unwrap_or(lang).trim();
+    if let Some((lang_part, country_part)) = base.split_once('_').or_else(|| base.split_once('-')) {
+        let l = lang_part.to_ascii_lowercase();
+        let c = country_part.to_ascii_uppercase();
+        if l == "zh" {
+            if c == "TW" || c == "HK" {
+                "zh-TW".to_string()
+            } else {
+                "zh-CN".to_string()
+            }
+        } else if l == "pt" && c == "PT" {
+            "pt-PT".to_string()
+        } else {
+            l
+        }
+    } else {
+        base.to_ascii_lowercase()
+    }
+}
+
 #[derive(Serialize)]
 struct Message {
     role: String,
@@ -87,7 +135,11 @@ pub fn format_error(err: &anyhow::Error) -> String {
     } else if is_connect {
         format!("connection failed (is the server running?): {err:#}")
     } else if let Some(status) = status {
-        format!("HTTP error {status}: {err:#}")
+        if status == reqwest::StatusCode::TOO_MANY_REQUESTS {
+            format!("HTTP error 429 (rate limit exceeded, try reducing --concurrency): {err:#}")
+        } else {
+            format!("HTTP error {status}: {err:#}")
+        }
     } else {
         format!("{err:#}")
     }
@@ -138,18 +190,14 @@ fn write_unfinished_translation<W: Write>(
     Ok(())
 }
 
-/// Submits the source text to the llama-server using an OpenAI-compatible request payload.
-pub async fn translate_text(
+/// Submits the source text to an OpenAI-compatible endpoint.
+async fn translate_openai(
     client: &reqwest::Client,
     url: &str,
     text: &str,
     target_lang: &str,
     model: Option<&str>,
 ) -> Result<String> {
-    if text.trim().is_empty() {
-        return Ok(text.to_string());
-    }
-
     let prompt = format!(
         "Translate the following software string into the target language. Do not include quotes, explanations, or backticks unless they exist in the original. Respond with *only* the raw translated text.\n\nTarget Language: {}\nOriginal text:\n{}",
         target_lang, text
@@ -206,6 +254,90 @@ pub async fn translate_text(
     }
 }
 
+/// Submits the source text to the Google Translate public web endpoint.
+async fn translate_google_web(
+    client: &reqwest::Client,
+    url: &str,
+    text: &str,
+    target_lang: &str,
+) -> Result<String> {
+    let norm_lang = normalize_language_code(target_lang);
+    let res = client
+        .post(url)
+        .header(reqwest::header::USER_AGENT, "Mozilla/5.0")
+        .form(&[
+            ("client", "gtx"),
+            ("sl", "auto"),
+            ("tl", norm_lang.as_str()),
+            ("dt", "t"),
+            ("q", text),
+        ])
+        .send()
+        .await?
+        .error_for_status()?;
+
+    let json_res: serde_json::Value = res.json().await?;
+    let sentences = json_res
+        .get(0)
+        .and_then(|v| v.as_array())
+        .ok_or_else(|| anyhow!("Invalid response format from Google Translate"))?;
+
+    let mut translated = String::new();
+    for sentence in sentences {
+        if let Some(part) = sentence.get(0).and_then(|v| v.as_str()) {
+            translated.push_str(part);
+        }
+    }
+
+    if translated.is_empty() {
+        return Err(anyhow!("Empty translation returned from Google Translate"));
+    }
+
+    Ok(preserve_surrounding_whitespace(text, &translated))
+}
+
+/// Translates source text using the engine specified in the configuration.
+pub async fn translate_text_with_config(
+    client: &reqwest::Client,
+    config: &TranslateConfig,
+    text: &str,
+    target_lang: &str,
+) -> Result<String> {
+    if text.trim().is_empty() {
+        return Ok(text.to_string());
+    }
+
+    match config.engine {
+        Engine::OpenAi => {
+            translate_openai(
+                client,
+                &config.api_url,
+                text,
+                target_lang,
+                config.model.as_deref(),
+            )
+            .await
+        }
+        Engine::Google => translate_google_web(client, &config.api_url, text, target_lang).await,
+    }
+}
+
+/// Submits the source text to the llama-server using an OpenAI-compatible request payload.
+pub async fn translate_text(
+    client: &reqwest::Client,
+    url: &str,
+    text: &str,
+    target_lang: &str,
+    model: Option<&str>,
+) -> Result<String> {
+    let config = TranslateConfig {
+        engine: Engine::OpenAi,
+        api_url: url.to_string(),
+        model: model.map(str::to_string),
+    };
+    translate_text_with_config(client, &config, text, target_lang).await
+}
+
 struct UnfinishedItem {
     source: String,
     attributes: Vec<(String, String)>,
@@ -246,13 +378,11 @@ pub async fn process_ts_with_semaphore<R: BufRead, W: Write>(
 }
 
 /// Processes TS XML from a reader with an optional concurrency semaphore and cancellation receiver.
-#[allow(clippy::too_many_arguments)]
-pub async fn process_ts_with_semaphore_and_cancel<R: BufRead, W: Write>(
+pub async fn process_ts_with_config_and_cancel<R: BufRead, W: Write>(
     reader: &mut Reader<R>,
     writer: &mut Writer<W>,
     client: &reqwest::Client,
-    api_url: &str,
-    model: Option<&str>,
+    config: &TranslateConfig,
     output: &mut (dyn Write + Send),
     semaphore: Option<Arc<Semaphore>>,
     cancel: Option<tokio::sync::watch::Receiver<bool>>,
@@ -464,8 +594,7 @@ pub async fn process_ts_with_semaphore_and_cancel<R: BufRead, W: Write>(
         for (idx, item) in unfinished_items.iter().enumerate() {
             let client = client.clone();
             let sem = semaphore.clone();
-            let url = api_url.to_string();
-            let model = model.map(str::to_string);
+            let config = config.clone();
             let source = item.source.clone();
             let lang = language.clone();
             let tx = event_tx.clone();
@@ -498,14 +627,14 @@ pub async fn process_ts_with_semaphore_and_cancel<R: BufRead, W: Write>(
                 let _ = tx.send(ItemEvent::Started { idx });
                 let res = if let Some(c) = &mut cancel_item {
                     tokio::select! {
-                        r = translate_text(&client, &url, &source, &lang, model.as_deref()) => r,
+                        r = translate_text_with_config(&client, &config, &source, &lang) => r,
                         _ = c.changed() => {
                             drop(permit);
                             return (idx, None);
                         }
                     }
                 } else {
-                    translate_text(&client, &url, &source, &lang, model.as_deref()).await
+                    translate_text_with_config(&client, &config, &source, &lang).await
                 };
                 drop(permit);
                 let _ = tx.send(ItemEvent::Finished { idx, res });
@@ -638,6 +767,27 @@ pub async fn process_ts_with_semaphore_and_cancel<R: BufRead, W: Write>(
     Ok(results)
 }
 
+/// Processes TS XML from a reader with an optional concurrency semaphore and cancellation receiver.
+#[allow(clippy::too_many_arguments)]
+pub async fn process_ts_with_semaphore_and_cancel<R: BufRead, W: Write>(
+    reader: &mut Reader<R>,
+    writer: &mut Writer<W>,
+    client: &reqwest::Client,
+    api_url: &str,
+    model: Option<&str>,
+    output: &mut (dyn Write + Send),
+    semaphore: Option<Arc<Semaphore>>,
+    cancel: Option<tokio::sync::watch::Receiver<bool>>,
+) -> Result<Results> {
+    let config = TranslateConfig {
+        engine: Engine::OpenAi,
+        api_url: api_url.to_string(),
+        model: model.map(str::to_string),
+    };
+    process_ts_with_config_and_cancel(reader, writer, client, &config, output, semaphore, cancel)
+        .await
+}
+
 /// Parses and modifies a Qt TS file.
 pub async fn process_ts_file(
     file_path: &Path,
@@ -664,12 +814,11 @@ pub async fn process_ts_file_with_semaphore(
     .await
 }
 
-/// Parses and modifies a Qt TS file with an optional concurrency semaphore and cancellation receiver.
-pub async fn process_ts_file_with_semaphore_and_cancel(
+/// Parses and modifies a Qt TS file with configuration, an optional concurrency semaphore, and cancellation receiver.
+pub async fn process_ts_file_with_config_and_cancel(
     file_path: &Path,
     client: &reqwest::Client,
-    api_url: &str,
-    model: Option<&str>,
+    config: &TranslateConfig,
     output: &mut (dyn Write + Send),
     semaphore: Option<Arc<Semaphore>>,
     cancel: Option<tokio::sync::watch::Receiver<bool>>,
@@ -683,12 +832,11 @@ pub async fn process_ts_file_with_semaphore_and_cancel(
     let mut out_data = Vec::new();
     let mut writer = Writer::new(&mut out_data);
 
-    let results = process_ts_with_semaphore_and_cancel(
+    let results = process_ts_with_config_and_cancel(
         &mut reader,
         &mut writer,
         client,
-        api_url,
-        model,
+        config,
         output,
         semaphore,
         cancel,
@@ -730,6 +878,25 @@ pub async fn process_ts_file_with_semaphore_and_cancel(
     Ok(results)
 }
 
+/// Parses and modifies a Qt TS file with an optional concurrency semaphore and cancellation receiver.
+pub async fn process_ts_file_with_semaphore_and_cancel(
+    file_path: &Path,
+    client: &reqwest::Client,
+    api_url: &str,
+    model: Option<&str>,
+    output: &mut (dyn Write + Send),
+    semaphore: Option<Arc<Semaphore>>,
+    cancel: Option<tokio::sync::watch::Receiver<bool>>,
+) -> Result<Results> {
+    let config = TranslateConfig {
+        engine: Engine::OpenAi,
+        api_url: api_url.to_string(),
+        model: model.map(str::to_string),
+    };
+    process_ts_file_with_config_and_cancel(file_path, client, &config, output, semaphore, cancel)
+        .await
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -737,13 +904,16 @@ mod tests {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
     use tokio::net::TcpListener;
 
-    async fn spawn_mock_server<F>(handler: F) -> (String, tokio::task::JoinHandle<()>)
+    async fn spawn_mock_server_with_path<F>(
+        path: &str,
+        handler: F,
+    ) -> (String, tokio::task::JoinHandle<()>)
     where
         F: Fn(String) -> (u16, String) + Send + Sync + 'static,
     {
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let port = listener.local_addr().unwrap().port();
-        let url = format!("http://127.0.0.1:{port}/v1/chat/completions");
+        let url = format!("http://127.0.0.1:{port}{path}");
 
         let handle = tokio::spawn(async move {
             while let Ok((mut socket, _)) = listener.accept().await {
@@ -756,6 +926,8 @@ mod tests {
                 let (status, body) = handler(req_str);
                 let status_line = if status == 200 {
                     "HTTP/1.1 200 OK"
+                } else if status == 429 {
+                    "HTTP/1.1 429 Too Many Requests"
                 } else {
                     "HTTP/1.1 500 Internal Server Error"
                 };
@@ -769,6 +941,13 @@ mod tests {
         });
 
         (url, handle)
+    }
+
+    async fn spawn_mock_server<F>(handler: F) -> (String, tokio::task::JoinHandle<()>)
+    where
+        F: Fn(String) -> (u16, String) + Send + Sync + 'static,
+    {
+        spawn_mock_server_with_path("/v1/chat/completions", handler).await
     }
 
     #[tokio::test]
@@ -865,6 +1044,88 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(empty_result, "   ");
+    }
+
+    #[test]
+    fn test_normalize_language_code() {
+        assert_eq!(normalize_language_code("de_DE"), "de");
+        assert_eq!(normalize_language_code("de-DE"), "de");
+        assert_eq!(normalize_language_code("de"), "de");
+        assert_eq!(normalize_language_code("zh_CN"), "zh-CN");
+        assert_eq!(normalize_language_code("zh_TW"), "zh-TW");
+        assert_eq!(normalize_language_code("zh_HK"), "zh-TW");
+        assert_eq!(normalize_language_code("pt_BR"), "pt");
+        assert_eq!(normalize_language_code("pt_PT"), "pt-PT");
+        assert_eq!(normalize_language_code("ru_RU"), "ru");
+        assert_eq!(normalize_language_code("sr_RS@latin"), "sr");
+        assert_eq!(normalize_language_code("fr"), "fr");
+    }
+
+    #[tokio::test]
+    async fn test_translate_google_web() {
+        let (url, _handle) = spawn_mock_server_with_path("/translate_a/single", |req| {
+            assert!(req.contains("client=gtx"));
+            assert!(req.contains("tl=de"));
+            (
+                200,
+                serde_json::json!([[["Hallo Welt", "Hello world", null, null, 10]]]).to_string(),
+            )
+        })
+        .await;
+
+        let client = reqwest::Client::new();
+        let config = TranslateConfig {
+            engine: Engine::Google,
+            api_url: url,
+            model: None,
+        };
+        let result = translate_text_with_config(&client, &config, "  Hello world  ", "de_DE")
+            .await
+            .unwrap();
+        assert_eq!(result, "  Hallo Welt  ");
+    }
+
+    #[tokio::test]
+    async fn test_translate_google_web_multiline() {
+        let (url, _handle) = spawn_mock_server_with_path("/translate_a/single", |_req| {
+            (
+                200,
+                serde_json::json!([[["Zeile 1\n", "Line 1\n"], ["Zeile 2", "Line 2"]]]).to_string(),
+            )
+        })
+        .await;
+
+        let client = reqwest::Client::new();
+        let config = TranslateConfig {
+            engine: Engine::Google,
+            api_url: url,
+            model: None,
+        };
+        let result = translate_text_with_config(&client, &config, "Line 1\nLine 2", "de")
+            .await
+            .unwrap();
+        assert_eq!(result, "Zeile 1\nZeile 2");
+    }
+
+    #[tokio::test]
+    async fn test_translate_google_web_rate_limit_error() {
+        let (url, _handle) = spawn_mock_server_with_path("/translate_a/single", |_req| {
+            (429, "Too Many Requests".to_string())
+        })
+        .await;
+
+        let client = reqwest::Client::new();
+        let config = TranslateConfig {
+            engine: Engine::Google,
+            api_url: url,
+            model: None,
+        };
+        let err = translate_text_with_config(&client, &config, "Hello", "de")
+            .await
+            .unwrap_err();
+        let formatted = format_error(&err);
+        assert!(formatted.contains("HTTP error 429"));
+        assert!(formatted.contains("rate limit exceeded"));
     }
 
     #[tokio::test]
