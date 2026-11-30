@@ -45,6 +45,10 @@ pub struct Args {
     /// Maximum number of concurrent translation requests to the API
     #[arg(long, short = 'c', default_value = "1")]
     pub concurrency: usize,
+
+    /// API key for authenticated engines (e.g. Google Cloud; falls back to GOOGLE_API_KEY environment variable)
+    #[arg(long, short = 'k')]
+    pub api_key: Option<String>,
 }
 
 impl Args {
@@ -55,8 +59,15 @@ impl Args {
             match self.engine {
                 Engine::OpenAi => "http://localhost:8080/v1/chat/completions",
                 Engine::Google => "https://translate.googleapis.com/translate_a/single",
+                Engine::GoogleCloud => "https://translation.googleapis.com/language/translate/v2",
             }
         }
+    }
+
+    pub fn effective_api_key(&self) -> Option<String> {
+        self.api_key
+            .clone()
+            .or_else(|| std::env::var("GOOGLE_API_KEY").ok())
     }
 }
 
@@ -144,6 +155,7 @@ pub async fn run_with_args_and_cancel(
         engine: args.engine,
         api_url: args.effective_url().to_string(),
         model: args.model.clone(),
+        api_key: args.effective_api_key(),
     };
 
     let semaphore = Arc::new(tokio::sync::Semaphore::new(args.concurrency));
@@ -474,6 +486,24 @@ mod tests {
             args_google.effective_url(),
             "https://translate.googleapis.com/translate_a/single"
         );
+        assert_eq!(args_google.api_key, None);
+
+        let args_cloud = Args::try_parse_from([
+            "translator",
+            "file1.ts",
+            "-e",
+            "google-cloud",
+            "-k",
+            "my-key",
+        ])
+        .unwrap();
+        assert_eq!(args_cloud.engine, Engine::GoogleCloud);
+        assert_eq!(args_cloud.url, None);
+        assert_eq!(
+            args_cloud.effective_url(),
+            "https://translation.googleapis.com/language/translate/v2"
+        );
+        assert_eq!(args_cloud.api_key.as_deref(), Some("my-key"));
     }
 
     #[tokio::test]
@@ -486,6 +516,7 @@ mod tests {
             model: None,
             timeout: 5,
             concurrency: 1,
+            api_key: None,
         };
 
         assert_eq!(run_with_args(&mut output, &args).await, 1);
@@ -535,6 +566,7 @@ mod tests {
             model: None,
             timeout: 5,
             concurrency: 0,
+            api_key: None,
         };
 
         assert_eq!(run_with_args(&mut output, &args).await, 1);
@@ -612,6 +644,7 @@ mod tests {
             model: None,
             timeout: 5,
             concurrency: 2,
+            api_key: None,
         };
 
         assert_eq!(run_with_args(&mut output, &args).await, 0);
@@ -692,6 +725,7 @@ mod tests {
             model: None,
             timeout: 5,
             concurrency: 1,
+            api_key: None,
         };
 
         assert_eq!(run_with_args(&mut output, &args).await, 0);
@@ -777,6 +811,7 @@ mod tests {
             model: None,
             timeout: 5,
             concurrency: 1,
+            api_key: None,
         };
 
         let exit_code = run_with_args_and_cancel(&mut output, &args, cancel_rx).await;
@@ -877,6 +912,7 @@ mod tests {
             model: None,
             timeout: 5,
             concurrency: 2,
+            api_key: None,
         };
 
         let exit_code = run_with_args_and_cancel(&mut output, &args, cancel_rx).await;

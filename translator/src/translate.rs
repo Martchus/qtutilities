@@ -16,6 +16,7 @@ pub enum Engine {
     OpenAi,
     #[value(alias = "google-web")]
     Google,
+    GoogleCloud,
 }
 
 #[derive(Debug, Clone)]
@@ -23,6 +24,7 @@ pub struct TranslateConfig {
     pub engine: Engine,
     pub api_url: String,
     pub model: Option<String>,
+    pub api_key: Option<String>,
 }
 
 impl TranslateConfig {
@@ -31,6 +33,7 @@ impl TranslateConfig {
             engine,
             api_url: api_url.into(),
             model: None,
+            api_key: None,
         }
     }
 }
@@ -296,6 +299,89 @@ async fn translate_google_web(
     Ok(preserve_surrounding_whitespace(text, &translated))
 }
 
+#[derive(Serialize)]
+struct GoogleCloudRequest<'a> {
+    q: &'a [&'a str],
+    target: &'a str,
+    format: &'a str,
+}
+
+#[derive(Deserialize)]
+struct GoogleCloudTranslation {
+    #[serde(rename = "translatedText")]
+    translated_text: String,
+}
+
+#[derive(Deserialize)]
+struct GoogleCloudData {
+    translations: Vec<GoogleCloudTranslation>,
+}
+
+#[derive(Deserialize)]
+struct GoogleCloudResponse {
+    data: GoogleCloudData,
+}
+
+/// Submits the source text to the Google Cloud Translation API (v2).
+async fn translate_google_cloud(
+    client: &reqwest::Client,
+    url: &str,
+    text: &str,
+    target_lang: &str,
+    api_key: Option<&str>,
+) -> Result<String> {
+    let key = api_key.ok_or_else(|| {
+        anyhow!(
+            "Google Cloud Translation API requires an API key (pass --api-key or set GOOGLE_API_KEY)"
+        )
+    })?;
+
+    let norm_lang = normalize_language_code(target_lang);
+    let payload = GoogleCloudRequest {
+        q: &[text],
+        target: &norm_lang,
+        format: "html",
+    };
+
+    let res = client
+        .post(url)
+        .query(&[("key", key)])
+        .json(&payload)
+        .send()
+        .await?;
+
+    if !res.status().is_success() {
+        let status = res.status();
+        let body = res.text().await.unwrap_or_default();
+        if let Some(msg) = serde_json::from_str::<serde_json::Value>(&body)
+            .ok()
+            .as_ref()
+            .and_then(|json| json.pointer("/error/message"))
+            .and_then(|v| v.as_str())
+        {
+            return Err(anyhow!("Google Cloud API error {status}: {msg}"));
+        }
+        return Err(anyhow!("HTTP error {status}: {body}"));
+    }
+
+    let json_res: GoogleCloudResponse = res.json().await?;
+    let raw_text = json_res
+        .data
+        .translations
+        .first()
+        .map(|t| t.translated_text.as_str())
+        .ok_or_else(|| anyhow!("No translation returned from Google Cloud Translation API"))?;
+
+    let unescaped = quick_xml::escape::unescape(raw_text)?;
+    if unescaped.is_empty() {
+        return Err(anyhow!(
+            "Empty translation returned from Google Cloud Translation API"
+        ));
+    }
+
+    Ok(preserve_surrounding_whitespace(text, &unescaped))
+}
+
 /// Translates source text using the engine specified in the configuration.
 pub async fn translate_text_with_config(
     client: &reqwest::Client,
@@ -319,6 +405,16 @@ pub async fn translate_text_with_config(
             .await
         }
         Engine::Google => translate_google_web(client, &config.api_url, text, target_lang).await,
+        Engine::GoogleCloud => {
+            translate_google_cloud(
+                client,
+                &config.api_url,
+                text,
+                target_lang,
+                config.api_key.as_deref(),
+            )
+            .await
+        }
     }
 }
 
@@ -334,6 +430,7 @@ pub async fn translate_text(
         engine: Engine::OpenAi,
         api_url: url.to_string(),
         model: model.map(str::to_string),
+        api_key: None,
     };
     translate_text_with_config(client, &config, text, target_lang).await
 }
@@ -783,6 +880,7 @@ pub async fn process_ts_with_semaphore_and_cancel<R: BufRead, W: Write>(
         engine: Engine::OpenAi,
         api_url: api_url.to_string(),
         model: model.map(str::to_string),
+        api_key: None,
     };
     process_ts_with_config_and_cancel(reader, writer, client, &config, output, semaphore, cancel)
         .await
@@ -892,6 +990,7 @@ pub async fn process_ts_file_with_semaphore_and_cancel(
         engine: Engine::OpenAi,
         api_url: api_url.to_string(),
         model: model.map(str::to_string),
+        api_key: None,
     };
     process_ts_file_with_config_and_cancel(file_path, client, &config, output, semaphore, cancel)
         .await
@@ -1078,6 +1177,7 @@ mod tests {
             engine: Engine::Google,
             api_url: url,
             model: None,
+            api_key: None,
         };
         let result = translate_text_with_config(&client, &config, "  Hello world  ", "de_DE")
             .await
@@ -1100,6 +1200,7 @@ mod tests {
             engine: Engine::Google,
             api_url: url,
             model: None,
+            api_key: None,
         };
         let result = translate_text_with_config(&client, &config, "Line 1\nLine 2", "de")
             .await
@@ -1119,6 +1220,7 @@ mod tests {
             engine: Engine::Google,
             api_url: url,
             model: None,
+            api_key: None,
         };
         let err = translate_text_with_config(&client, &config, "Hello", "de")
             .await
@@ -1126,6 +1228,90 @@ mod tests {
         let formatted = format_error(&err);
         assert!(formatted.contains("HTTP error 429"));
         assert!(formatted.contains("rate limit exceeded"));
+    }
+
+    #[tokio::test]
+    async fn test_translate_google_cloud() {
+        let (url, _handle) = spawn_mock_server_with_path("/language/translate/v2", |req| {
+            assert!(req.contains("key=my-test-key"));
+            assert!(req.contains("\"target\":\"de\""));
+            assert!(req.contains("\"format\":\"html\""));
+            (
+                200,
+                serde_json::json!({
+                    "data": {
+                        "translations": [{
+                            "translatedText": "<b>Hallo</b> &amp; &quot;Welt&quot;",
+                            "detectedSourceLanguage": "en"
+                        }]
+                    }
+                })
+                .to_string(),
+            )
+        })
+        .await;
+
+        let client = reqwest::Client::new();
+        let config = TranslateConfig {
+            engine: Engine::GoogleCloud,
+            api_url: url,
+            model: None,
+            api_key: Some("my-test-key".to_string()),
+        };
+        let result = translate_text_with_config(
+            &client,
+            &config,
+            "  <b>Hello</b> &amp; \"world\"  ",
+            "de_DE",
+        )
+        .await
+        .unwrap();
+        assert_eq!(result, "  <b>Hallo</b> & \"Welt\"  ");
+    }
+
+    #[tokio::test]
+    async fn test_translate_google_cloud_missing_key() {
+        let client = reqwest::Client::new();
+        let config = TranslateConfig {
+            engine: Engine::GoogleCloud,
+            api_url: "http://dummy".to_string(),
+            model: None,
+            api_key: None,
+        };
+        let err = translate_text_with_config(&client, &config, "Hello", "de")
+            .await
+            .unwrap_err();
+        assert!(err.to_string().contains("requires an API key"));
+    }
+
+    #[tokio::test]
+    async fn test_translate_google_cloud_api_error() {
+        let (url, _handle) = spawn_mock_server_with_path("/language/translate/v2", |_req| {
+            (
+                400,
+                serde_json::json!({
+                    "error": {
+                        "code": 400,
+                        "message": "API key not valid. Please pass a valid API key.",
+                        "status": "INVALID_ARGUMENT"
+                    }
+                })
+                .to_string(),
+            )
+        })
+        .await;
+
+        let client = reqwest::Client::new();
+        let config = TranslateConfig {
+            engine: Engine::GoogleCloud,
+            api_url: url,
+            model: None,
+            api_key: Some("invalid-key".to_string()),
+        };
+        let err = translate_text_with_config(&client, &config, "Hello", "de")
+            .await
+            .unwrap_err();
+        assert!(err.to_string().contains("API key not valid"));
     }
 
     #[tokio::test]
