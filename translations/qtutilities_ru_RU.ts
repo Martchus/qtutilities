@@ -464,7 +464,7 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <translation>Платформа</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="169"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="170"/>
         <source>These settings take effect after restarting the application.</source>
         <translation>Данные настройки вступают в силу после перезапуска приложения.</translation>
     </message>
