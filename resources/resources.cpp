@@ -35,12 +35,16 @@ using namespace std;
 ///! \cond
 inline void initResources()
 {
+#if defined(QT_UTILITIES_GUI_QTWIDGETS)
     Q_INIT_RESOURCE(qtutilsicons);
+#endif
 }
 
 inline void cleanupResources()
 {
+#if defined(QT_UTILITIES_GUI_QTWIDGETS)
     Q_CLEANUP_RESOURCE(qtutilsicons);
+#endif
 }
 ///! \endcond
 
