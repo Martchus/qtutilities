@@ -20,7 +20,7 @@
 <context>
     <name>QtGui::QtLanguageOptionPage</name>
     <message>
-        <location filename="../settingsdialog/qtsettings.cpp" line="627"/>
+        <location filename="../settingsdialog/qtsettings.cpp" line="631"/>
         <source>recognized by Qt as</source>
         <translation>被 Qt 识别为</translation>
     </message>
@@ -32,7 +32,7 @@
         <translation type="vanished">Qt</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtsettings.cpp" line="481"/>
+        <location filename="../settingsdialog/qtsettings.cpp" line="485"/>
         <source>User interface</source>
         <translation>用户界面</translation>
     </message>
@@ -66,22 +66,22 @@
 <context>
     <name>QtUtilities</name>
     <message>
-        <location filename="../resources/resources.cpp" line="498"/>
+        <location filename="../resources/resources.cpp" line="502"/>
         <source>unable to access file</source>
         <translation>无法访问文件</translation>
     </message>
     <message>
-        <location filename="../resources/resources.cpp" line="501"/>
+        <location filename="../resources/resources.cpp" line="505"/>
         <source>file has invalid format</source>
         <translation>文件格式无效</translation>
     </message>
     <message>
-        <location filename="../resources/resources.cpp" line="504"/>
+        <location filename="../resources/resources.cpp" line="508"/>
         <source>unknown error</source>
         <translation>未知错误</translation>
     </message>
     <message>
-        <location filename="../resources/resources.cpp" line="506"/>
+        <location filename="../resources/resources.cpp" line="510"/>
         <source>Unable to sync settings from &quot;%1&quot;: %2</source>
         <translation>无法从 &quot;%1&quot;: %2 同步设置</translation>
     </message>
@@ -456,6 +456,11 @@ These settings might be overwritten by your Qt platform integration plugin and h
     </message>
     <message>
         <location filename="../settingsdialog/qtenvoptionpage.ui" line="71"/>
+        <source>SSL backends</source>
+        <translation>SSL 后端</translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="149"/>
         <source>Application path</source>
         <translation>应用程序路径</translation>
     </message>
@@ -465,14 +470,19 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <translation>设置文件路径</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="123"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="104"/>
         <source>Platform</source>
         <translation>平台</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="170"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="195"/>
         <source>These settings take effect after restarting the application.</source>
         <translation>这些设置在重新启动应用程序后生效。</translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog/qtsettings.cpp" line="667"/>
+        <source>unknown</source>
+        <translation>未知</translation>
     </message>
 </context>
 <context>
@@ -573,6 +583,19 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <location filename="../settingsdialog/settingsdialog.cpp" line="325"/>
         <source>unknown error</source>
         <translation>未知错误</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtilities::SslBackendInfo</name>
+    <message>
+        <location filename="../settingsdialog/qtsettings.cpp" line="696"/>
+        <source>active</source>
+        <translation>积极的</translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog/qtsettings.cpp" line="716"/>
+        <source>none available</source>
+        <translation>没有可用的</translation>
     </message>
 </context>
 <context>

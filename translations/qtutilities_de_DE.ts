@@ -20,7 +20,7 @@
 <context>
     <name>QtGui::QtLanguageOptionPage</name>
     <message>
-        <location filename="../settingsdialog/qtsettings.cpp" line="627"/>
+        <location filename="../settingsdialog/qtsettings.cpp" line="631"/>
         <source>recognized by Qt as</source>
         <translation>von Qt erkannt als</translation>
     </message>
@@ -32,7 +32,7 @@
         <translation type="vanished">Oberfläche</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtsettings.cpp" line="481"/>
+        <location filename="../settingsdialog/qtsettings.cpp" line="485"/>
         <source>User interface</source>
         <translation>Oberfläche</translation>
     </message>
@@ -66,22 +66,22 @@
 <context>
     <name>QtUtilities</name>
     <message>
-        <location filename="../resources/resources.cpp" line="498"/>
+        <location filename="../resources/resources.cpp" line="502"/>
         <source>unable to access file</source>
         <translation>Zugriff auf die Datei ist nicht möglich</translation>
     </message>
     <message>
-        <location filename="../resources/resources.cpp" line="501"/>
+        <location filename="../resources/resources.cpp" line="505"/>
         <source>file has invalid format</source>
         <translation>Datei hat ungültiges Format</translation>
     </message>
     <message>
-        <location filename="../resources/resources.cpp" line="504"/>
+        <location filename="../resources/resources.cpp" line="508"/>
         <source>unknown error</source>
         <translation>unbekannter Fehler</translation>
     </message>
     <message>
-        <location filename="../resources/resources.cpp" line="506"/>
+        <location filename="../resources/resources.cpp" line="510"/>
         <source>Unable to sync settings from &quot;%1&quot;: %2</source>
         <translation>Settings können nicht unter &quot;%1&quot; synchronisiert werden: %2</translation>
     </message>
@@ -472,6 +472,11 @@ Außerdem werden sie vielleicht vom QPA plugin überschrieben und funktionieren 
     </message>
     <message>
         <location filename="../settingsdialog/qtenvoptionpage.ui" line="71"/>
+        <source>SSL backends</source>
+        <translation>SSL-Backends</translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="149"/>
         <source>Application path</source>
         <translation>Anwendungspfad</translation>
     </message>
@@ -481,14 +486,19 @@ Außerdem werden sie vielleicht vom QPA plugin überschrieben und funktionieren 
         <translation>Einstellungspfad</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="123"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="104"/>
         <source>Platform</source>
         <translation>Plattform</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="170"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="195"/>
         <source>These settings take effect after restarting the application.</source>
         <translation>Diese Einstellungen wirken sich erst nach einem Neustart der Anwendung aus.</translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog/qtsettings.cpp" line="667"/>
+        <source>unknown</source>
+        <translation>unbekannt</translation>
     </message>
 </context>
 <context>
@@ -593,6 +603,19 @@ Außerdem werden sie vielleicht vom QPA plugin überschrieben und funktionieren 
     <message>
         <source>unknonw error</source>
         <translation type="vanished">unbekannter Fehler</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtilities::SslBackendInfo</name>
+    <message>
+        <location filename="../settingsdialog/qtsettings.cpp" line="696"/>
+        <source>active</source>
+        <translation>aktiv</translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog/qtsettings.cpp" line="716"/>
+        <source>none available</source>
+        <translation>keine verfügbar</translation>
     </message>
 </context>
 <context>

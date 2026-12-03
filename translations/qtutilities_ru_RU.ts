@@ -20,7 +20,7 @@
 <context>
     <name>QtGui::QtLanguageOptionPage</name>
     <message>
-        <location filename="../settingsdialog/qtsettings.cpp" line="627"/>
+        <location filename="../settingsdialog/qtsettings.cpp" line="631"/>
         <source>recognized by Qt as</source>
         <translation>распознается Qt как</translation>
     </message>
@@ -32,7 +32,7 @@
         <translation type="vanished">Qt</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtsettings.cpp" line="481"/>
+        <location filename="../settingsdialog/qtsettings.cpp" line="485"/>
         <source>User interface</source>
         <translation>Пользовательский интерфейс</translation>
     </message>
@@ -61,22 +61,22 @@
 <context>
     <name>QtUtilities</name>
     <message>
-        <location filename="../resources/resources.cpp" line="498"/>
+        <location filename="../resources/resources.cpp" line="502"/>
         <source>unable to access file</source>
         <translation>невозможно получить доступ к файлу</translation>
     </message>
     <message>
-        <location filename="../resources/resources.cpp" line="501"/>
+        <location filename="../resources/resources.cpp" line="505"/>
         <source>file has invalid format</source>
         <translation>файл имеет неверный формат</translation>
     </message>
     <message>
-        <location filename="../resources/resources.cpp" line="504"/>
+        <location filename="../resources/resources.cpp" line="508"/>
         <source>unknown error</source>
         <translation>неизвестная ошибка</translation>
     </message>
     <message>
-        <location filename="../resources/resources.cpp" line="506"/>
+        <location filename="../resources/resources.cpp" line="510"/>
         <source>Unable to sync settings from &quot;%1&quot;: %2</source>
         <translation>Невозможно синхронизировать настройки из &quot;%1&quot;: %2</translation>
     </message>
@@ -450,6 +450,11 @@ These settings might be overwritten by your Qt platform integration plugin and h
     </message>
     <message>
         <location filename="../settingsdialog/qtenvoptionpage.ui" line="71"/>
+        <source>SSL backends</source>
+        <translation>SSL-серверы</translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="149"/>
         <source>Application path</source>
         <translation>Путь к приложению</translation>
     </message>
@@ -459,14 +464,19 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <translation>Путь к файлу настроек</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="123"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="104"/>
         <source>Platform</source>
         <translation>Платформа</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="170"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="195"/>
         <source>These settings take effect after restarting the application.</source>
         <translation>Данные настройки вступают в силу после перезапуска приложения.</translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog/qtsettings.cpp" line="667"/>
+        <source>unknown</source>
+        <translation>неизвестный</translation>
     </message>
 </context>
 <context>
@@ -567,6 +577,19 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <location filename="../settingsdialog/settingsdialog.cpp" line="325"/>
         <source>unknown error</source>
         <translation>неизвестная ошибка</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtilities::SslBackendInfo</name>
+    <message>
+        <location filename="../settingsdialog/qtsettings.cpp" line="696"/>
+        <source>active</source>
+        <translation>активный</translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog/qtsettings.cpp" line="716"/>
+        <source>none available</source>
+        <translation>нет доступных</translation>
     </message>
 </context>
 <context>
