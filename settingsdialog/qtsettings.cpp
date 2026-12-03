@@ -34,6 +34,10 @@
 #include <QStringBuilder>
 #include <QVersionNumber>
 
+#if defined(QT_UTILITIES_SSL_BACKEND_INFO) && (QT_VERSION >= QT_VERSION_CHECK(6, 1, 0))
+#include <QSslSocket>
+#endif
+
 #if defined(QT_UTILITIES_GUI_QTWIDGETS)
 #include <QFileDialog>
 #include <QFontDialog>
@@ -656,6 +660,16 @@ void QtEnvOptionPage::reset()
     ui()->appPathValueLabel->setText(QCoreApplication::applicationFilePath());
     ui()->settingsPathValueLabel->setText(m_settings.path);
     ui()->platformPluginValueLabel->setText(QGuiApplication::platformName());
+#if defined(QT_UTILITIES_SSL_BACKEND_INFO) && (QT_VERSION >= QT_VERSION_CHECK(6, 1, 0))
+    if (const auto sslBackends = sslBackendInfo(); !sslBackends.isEmpty()) {
+        ui()->sslBackendsValueLabel->setText(sslBackends);
+    } else {
+        ui()->sslBackendsValueLabel->setText(QCoreApplication::translate("QtUtilities::QtEnvOptionPage", "unknown"));
+    }
+#else
+    ui()->sslBackendsLabel->hide();
+    ui()->sslBackendsValueLabel->hide();
+#endif
 }
 
 QWidget *QtEnvOptionPage::setupWidget()
@@ -664,6 +678,41 @@ QWidget *QtEnvOptionPage::setupWidget()
     return QtEnvOptionPageBase::setupWidget();
 }
 #endif
+
+/*!
+ * \brief Returns a comma-separated list of the SSL backends available via Qt, marking the active one.
+ * \remarks The returned string is empty if the information is unavailable (e.g. when built without the
+ *          SSL_BACKEND_INFO option or with a Qt version older than 6.1).
+ */
+QString sslBackendInfo()
+{
+#if defined(QT_UTILITIES_SSL_BACKEND_INFO) && (QT_VERSION >= QT_VERSION_CHECK(6, 1, 0))
+    const auto activeBackend = QSslSocket::activeBackend();
+    const auto availableBackends = QSslSocket::availableBackends();
+    const auto activeLabel = QCoreApplication::translate("QtUtilities::SslBackendInfo", "active");
+    auto info = QString();
+    const auto appendBackend = [&info, &activeLabel](const QString &backend, bool active) {
+        if (!info.isEmpty()) {
+            info += QStringLiteral(", ");
+        }
+        info += backend;
+        if (active) {
+            info += QStringLiteral(" (%1)").arg(activeLabel);
+        }
+    };
+    if (!activeBackend.isEmpty()) {
+        appendBackend(activeBackend, true);
+    }
+    for (const auto &backend : availableBackends) {
+        if (backend != activeBackend) {
+            appendBackend(backend, false);
+        }
+    }
+    return info;
+#else
+    return QString();
+#endif
+}
 
 /*!
  * \brief Returns a handle to the internal data.

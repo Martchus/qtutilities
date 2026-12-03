@@ -13,6 +13,7 @@
 
 QT_FORWARD_DECLARE_CLASS(QFontDialog)
 QT_FORWARD_DECLARE_CLASS(QSettings)
+QT_FORWARD_DECLARE_CLASS(QString)
 
 namespace QtUtilities {
 
@@ -73,6 +74,8 @@ public:
 private:
     std::unique_ptr<QtSettingsData> m_d;
 };
+
+QT_UTILITIES_EXPORT QString sslBackendInfo();
 } // namespace QtUtilities
 
 #if defined(QT_UTILITIES_GUI_QTWIDGETS)

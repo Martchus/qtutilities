@@ -192,6 +192,22 @@ if (SETUP_TOOLS)
     list(APPEND ADDITIONAL_QT_MODULES Network Concurrent)
 endif ()
 
+if (Network IN_LIST ADDITIONAL_QT_MODULES)
+    set(SSL_BACKEND_INFO_BY_DEFAULT ON)
+else ()
+    set(SSL_BACKEND_INFO_BY_DEFAULT OFF)
+endif ()
+option(SSL_BACKEND_INFO "enables showing SSL backend info in environment settings" ${SSL_BACKEND_INFO_BY_DEFAULT})
+if (SSL_BACKEND_INFO)
+    if (NOT Network IN_LIST ADDITIONAL_QT_MODULES)
+        list(APPEND ADDITIONAL_QT_MODULES Network)
+    endif ()
+    set_property(
+        SOURCE settingsdialog/qtsettings.cpp
+        APPEND
+        PROPERTY COMPILE_DEFINITIONS ${META_PROJECT_VARNAME}_SSL_BACKEND_INFO)
+endif ()
+
 # include modules to apply configuration
 include(BasicConfig)
 include(QtGuiConfig)
