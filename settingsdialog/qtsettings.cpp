@@ -680,9 +680,13 @@ QWidget *QtEnvOptionPage::setupWidget()
 #endif
 
 /*!
- * \brief Returns a comma-separated list of the SSL backends available via Qt, marking the active one.
- * \remarks The returned string is empty if the information is unavailable (e.g. when built without the
- *          SSL_BACKEND_INFO option or with a Qt version older than 6.1).
+ * \brief Returns a comma-separated list of the SSL backends available via Qt for displaying purposes.
+ * \remarks
+ * - The active backend is marked as "… (active)".
+ * - The returned string is "none available" if there are no backends available.
+ * - The exact wording might change in the future and is localized.
+ * - The returned string is empty if the information is unavailable (e.g. when built without the
+ *   SSL_BACKEND_INFO option or with a Qt version older than 6.1).
  */
 QString sslBackendInfo()
 {
@@ -707,6 +711,9 @@ QString sslBackendInfo()
         if (backend != activeBackend) {
             appendBackend(backend, false);
         }
+    }
+    if (info.isEmpty()) {
+        info = QCoreApplication::translate("QtUtilities::SslBackendInfo", "none available");
     }
     return info;
 #else
