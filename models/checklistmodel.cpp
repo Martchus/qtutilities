@@ -292,10 +292,13 @@ QVariantList ChecklistModel::toVariantList() const
  */
 void ChecklistModel::applyVariantList(const QVariantList &checkedIds)
 {
+    if (m_items.empty()) {
+        return;
+    }
     for (auto &item : m_items) {
         item.m_checkState = checkedIds.contains(item.id()) ? Qt::Checked : Qt::Unchecked;
     }
-    emit dataChanged(index(0), index(static_cast<int>(m_items.size())), { Qt::CheckStateRole });
+    emit dataChanged(index(0), index(static_cast<int>(m_items.size() - 1)), { Qt::CheckStateRole });
 }
 
 } // namespace QtUtilities
