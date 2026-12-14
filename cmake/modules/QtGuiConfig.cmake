@@ -165,10 +165,20 @@ macro (qt_utilities_configure_qt_quick_controls DEFAULT_STYLE RELEVANT_SOURCES)
     else ()
         set(QUICK_GUI_CONTROLS_COMPILE_TIME_STYLE "${QUICK_GUI_CONTROLS_SELECTED_STYLE}")
     endif ()
+    # determine the name of the Qt module for the selected style; note that it
+    # does not always match the style name used by QQuickStyle and QML imports,
+    # e.g. the module for the style "macOS" is called "QuickControls2Macos"
+    if (QUICK_GUI_CONTROLS_SELECTED_STYLE STREQUAL "macOS")
+        set(QUICK_GUI_CONTROLS_SELECTED_STYLE_MODULE "Macos")
+    elseif (QUICK_GUI_CONTROLS_SELECTED_STYLE STREQUAL "iOS")
+        set(QUICK_GUI_CONTROLS_SELECTED_STYLE_MODULE "IOS")
+    else()
+        set(QUICK_GUI_CONTROLS_SELECTED_STYLE_MODULE "${QUICK_GUI_CONTROLS_SELECTED_STYLE}")
+    endif ()
     if (QUICK_GUI_CONTROLS_SELECTED_STYLE STREQUAL "dynamic" OR QUICK_GUI_CONTROLS_SELECTED_STYLE STREQUAL "FluentWinUI3")
         list(APPEND ADDITIONAL_QT_MODULES "QuickControls2")
     else ()
-        list(APPEND ADDITIONAL_QT_MODULES "QuickControls2${QUICK_GUI_CONTROLS_SELECTED_STYLE}")
+        list(APPEND ADDITIONAL_QT_MODULES "QuickControls2${QUICK_GUI_CONTROLS_SELECTED_STYLE_MODULE}")
     endif ()
     if (QUICK_GUI_CONTROLS_COMPILE_TIME_STYLE AND NOT RELEVANT_SOURCES STREQUAL "")
         set_property(
