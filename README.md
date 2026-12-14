@@ -13,16 +13,13 @@ Some header files also require further Qt modules.
 
 ### Rust-based tools
 The optional `icontool` for bundling icon themes and `translator` for automatic translations require Rust.
+These tools can be built and used independently of the CMake build script and C++ library.
 
-Pass `-DRUST_BASED_TOOLS=ON` to build them as part of the CMake project. This requires Corrosion 0.6 and
-CMake 3.22 and will download locked Rust dependencies as part of the CMake build. Tests will *not* be
-executed via CTest as this is
-[not supported by Corrosion](https://github.com/corrosion-rs/corrosion/issues/13).
+* `icontool`: Allows creating Qt resource files for XDG icon themes to bundle them in Qt applications.
+* `translator`: Allows automated translations of [TS files](https://doc.qt.io/qt-6/linguist-ts-file-format.html)
+  using Google Translator or an LLM via an OpenAI compatible API endpoint.
 
-Due to these limitations, you might prefer building these tools directly via Cargo. Check out the
-[`qtutilities-git` PKGBUILD](https://github.com/Martchus/PKGBUILDs/blob/master/qtutilities/git/PKGBUILD)
-for an example following the
-[Arch Linux Rust package guidelines](https://manual.archlinux.page/package-guidelines/rust).
+Check out the README of c+utilities general information on how to build Rust-based tools.
 
 ## Copyright notice and license
 Copyright © 2015-2026 Marius Kittler
