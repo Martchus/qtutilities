@@ -105,9 +105,37 @@ function (qt_utilities_change_qt_quick_controls_style QML_FILES_VARIABLE)
     if (NOT QUICK_GUI_CONTROLS_STYLE)
         return()
     endif ()
-    find_program(PERL_BIN perl)
-    if (NOT PERL_BIN)
-        message(FATAL_ERROR "Unable to find Perl, set PERL_BIN to the path of Perl's executable.")
+    if ((NOT TARGET substool OR CMAKE_CROSSCOMPILING) AND EXISTS "${CPP_UTILITIES_LIBEXEC_DIR}/substool")
+        set(SUBST_TOOL_DEFAULT_PATH "${CPP_UTILITIES_LIBEXEC_DIR}/substool")
+    else ()
+        set(SUBST_TOOL_DEFAULT_PATH "substool")
+    endif ()
+    set(SUBST_TOOL_PATH
+        "${SUBST_TOOL_DEFAULT_PATH}"
+        CACHE FILEPATH "specifies the path of substool")
+
+    set(SUBST_TOOL "")
+    set(SUBST_TOOL_DEPENDS "")
+    if ((TARGET "${SUBST_TOOL_PATH}" AND NOT CMAKE_CROSSCOMPILING) OR EXISTS "${SUBST_TOOL_PATH}")
+        set(SUBST_TOOL "${SUBST_TOOL_PATH}")
+        if (TARGET "${SUBST_TOOL_PATH}")
+            set(SUBST_TOOL_DEPENDS "${SUBST_TOOL_PATH}")
+        endif ()
+    else ()
+        find_program(SUBST_TOOL_BIN "${SUBST_TOOL_PATH}")
+        if (SUBST_TOOL_BIN)
+            set(SUBST_TOOL "${SUBST_TOOL_BIN}")
+        else ()
+            find_program(PERL_BIN perl)
+            if (PERL_BIN)
+                set(SUBST_TOOL "${PERL_BIN}")
+            else ()
+                message(
+                    FATAL_ERROR
+                        "Unable to find substool or Perl, set SUBST_TOOL_PATH or PERL_BIN to the path of the executable."
+                )
+            endif ()
+        endif ()
     endif ()
     if (QUICK_GUI_CONTROLS_STYLE STREQUAL "dynamic")
         set(OVERRIDE "QtQuick.Controls")
@@ -123,11 +151,11 @@ function (qt_utilities_change_qt_quick_controls_style QML_FILES_VARIABLE)
         endif ()
         get_filename_component(CHANGED_QML_DIR "${CHANGED_QML_FILE}" DIRECTORY)
         add_custom_command(
-            DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${QML_FILE}"
+            DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${QML_FILE}" ${SUBST_TOOL_DEPENDS}
             OUTPUT "${CHANGED_QML_FILE}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${CHANGED_QML_DIR}"
             COMMAND
-                "${PERL_BIN}" ARGS -p -e "s|QtQuick.Controls.Material|${OVERRIDE}|g;" -e
+                "${SUBST_TOOL}" -p -e "s|QtQuick.Controls.Material|${OVERRIDE}|g;" -e
                 "s|Material.accent(?!\\:)|palette.accent|g;" -e "s|.*Material\\..*||g;"
                 "${CMAKE_CURRENT_SOURCE_DIR}/${QML_FILE}" > "${CHANGED_QML_FILE}"
             COMMENT "Changing Qt Quick Controls style to ${QUICK_GUI_CONTROLS_STYLE}"
