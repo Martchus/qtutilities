@@ -116,10 +116,7 @@ option(
     OFF)
 
 # find c++utilities
-set(CPP_UTILITIES_REQUIRED_VERSION 5.5.0)
-if (SETUP_TOOLS)
-    set(CPP_UTILITIES_REQUIRED_VERSION 5.26.0)
-endif ()
+set(CPP_UTILITIES_REQUIRED_VERSION 5.39.0)
 set(CONFIGURATION_PACKAGE_SUFFIX
     ""
     CACHE STRING "sets the suffix for find_package() calls to packages configured via c++utilities")

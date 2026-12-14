@@ -23,6 +23,7 @@ endif ()
 include(ListToString)
 include(TemplateFinder)
 include(QtLinkage)
+include(Tooling)
 
 # add the Core module as it is always required and also add additional Qt/KF modules which must have been specified before if
 # required note: The Gui/Widgets/Quick modules should be added by including QtGuiConfig.
@@ -627,14 +628,11 @@ if (ENABLE_QT_TRANSLATIONS AND TS_FILES)
     endif ()
 
     # add target for automatic translation
-    if ((NOT TARGET translator OR CMAKE_CROSSCOMPILING) AND EXISTS "${QT_UTILITIES_LIBEXEC_DIR}/translator")
-        set(TRANSLATOR_DEFAULT_PATH "${QT_UTILITIES_LIBEXEC_DIR}/translator")
-    else ()
-        set(TRANSLATOR_DEFAULT_PATH "translator")
-    endif ()
-    set(TRANSLATOR_PATH
-        "${TRANSLATOR_DEFAULT_PATH}"
-        CACHE FILEPATH "specifies the path of translator")
+    find_host_tool(
+        translator
+        OUTPUT_VARIABLE TRANSLATOR_PATH
+        FOUND_VARIABLE TRANSLATOR_FOUND
+        LIBEXEC_DIR "${QT_UTILITIES_LIBEXEC_DIR}")
     set(TRANSLATOR_URL
         ""
         CACHE STRING "specifies API URL passed to translator")
@@ -648,7 +646,7 @@ if (ENABLE_QT_TRANSLATIONS AND TS_FILES)
         ""
         CACHE STRING "specifies options passed to translator")
 
-    if ((TARGET "${TRANSLATOR_PATH}" AND NOT CMAKE_CROSSCOMPILING) OR EXISTS "${TRANSLATOR_PATH}")
+    if (TRANSLATOR_FOUND)
         set(TRANSLATE_FILES "")
         foreach (TS_FILE ${TS_FILES})
             if (IS_ABSOLUTE "${TS_FILE}")
@@ -736,14 +734,11 @@ if (REQUIRED_ICONS)
     set(BUILTIN_ICON_THEMES_SEARCH_PATH
         ""
         CACHE PATH "specifies the search path for icon themes to be built-in")
-    if ((NOT TARGET icontool OR CMAKE_CROSSCOMPILING) AND EXISTS "${QT_UTILITIES_LIBEXEC_DIR}/icontool")
-        set(ICONTOOL_DEFAULT_PATH "${QT_UTILITIES_LIBEXEC_DIR}/icontool")
-    else ()
-        set(ICONTOOL_DEFAULT_PATH "icontool")
-    endif ()
-    set(ICONTOOL_PATH
-        "${ICONTOOL_DEFAULT_PATH}"
-        CACHE FILEPATH "specifies the path of icontool")
+    find_host_tool(
+        icontool
+        OUTPUT_VARIABLE ICONTOOL_PATH
+        FOUND_VARIABLE ICONTOOL_FOUND
+        LIBEXEC_DIR "${QT_UTILITIES_LIBEXEC_DIR}")
     option(BUILTIN_ICON_THEMES_IN_LIBRARIES "specifies whether icon themes should also be built-in when building libraries"
            OFF)
     option(BUILTIN_ICON_THEMES_ERROR_ON_MISSING_ICON
@@ -766,7 +761,7 @@ if (REQUIRED_ICONS)
                                                           # so let's add one hardcoded fallback
         list(REMOVE_DUPLICATES ICON_SEARCH_PATHS)
 
-        if ((TARGET "${ICONTOOL_PATH}" AND NOT CMAKE_CROSSCOMPILING) OR EXISTS "${ICONTOOL_PATH}")
+        if (ICONTOOL_FOUND)
             message(STATUS "Using '${ICONTOOL_PATH}' to bundle icon themes")
             set(ICONTOOL_ARGS bundle --output-path "${BUILTIN_ICON_THEMES_OUTPUT_DIR}" --output-qrc-path
                               "${BUILTIN_ICON_THEMES_QRC_FILE_NAME}")
