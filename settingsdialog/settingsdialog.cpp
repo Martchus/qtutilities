@@ -321,12 +321,13 @@ bool SettingsDialog::apply()
             }
             QStringList &errors = const_cast<OptionPage *>(page)->errors();
             if (errors.isEmpty()) {
-                errorMessage.append(QStringLiteral("<li><i>") % category->displayName() % QLatin1Char('/') % page->widget()->windowTitle()
-                    % QStringLiteral("</i>: ") % tr("unknown error") % QStringLiteral("</li>"));
+                errorMessage.append(QStringLiteral("<li><i>") % category->displayName().toHtmlEscaped() % QLatin1Char('/')
+                    % page->widget()->windowTitle().toHtmlEscaped() % QStringLiteral("</i>: ") % tr("unknown error") % QStringLiteral("</li>"));
             } else {
                 for (const QString &error : errors) {
-                    errorMessage.append(QStringLiteral("<li><i>") % category->displayName() % QLatin1Char('/') % page->widget()->windowTitle()
-                        % QStringLiteral("</i>: ") % error % QStringLiteral("</li>"));
+                    errorMessage.append(QStringLiteral("<li><i>") % category->displayName().toHtmlEscaped() % QLatin1Char('/')
+                        % page->widget()->windowTitle().toHtmlEscaped() % QStringLiteral("</i>: ") % error.toHtmlEscaped()
+                        % QStringLiteral("</li>"));
                 }
                 errors.clear();
             }
@@ -336,7 +337,9 @@ bool SettingsDialog::apply()
     // show error messages (if errors occurred)
     if (!errorMessage.isEmpty()) {
         errorMessage.append(QStringLiteral("</ul>"));
-        QMessageBox::warning(this, windowTitle(), errorMessage);
+        auto msgBox = QMessageBox(QMessageBox::Warning, windowTitle(), errorMessage, QMessageBox::Ok, this);
+        msgBox.setTextFormat(Qt::RichText);
+        msgBox.exec();
     }
 
     // return status

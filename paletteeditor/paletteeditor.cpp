@@ -197,7 +197,9 @@ void PaletteEditor::load()
         // apply again as otherwise highlight and possibly other roles are not shown until the next restart
         setPalette(pal, pal);
     } else {
-        QMessageBox::warning(this, tr("Error reading palette"), errorMessage);
+        auto msgBox = QMessageBox(QMessageBox::Warning, tr("Error reading palette"), errorMessage, QMessageBox::Ok, this);
+        msgBox.setTextFormat(Qt::PlainText);
+        msgBox.exec();
     }
 }
 
@@ -211,7 +213,9 @@ void PaletteEditor::save()
     }
     auto errorMessage = QString();
     if (!savePalette(dialog.selectedFiles().constFirst(), palette(), &errorMessage)) {
-        QMessageBox::warning(this, tr("Error writing palette"), errorMessage);
+        auto msgBox = QMessageBox(QMessageBox::Warning, tr("Error writing palette"), errorMessage, QMessageBox::Ok, this);
+        msgBox.setTextFormat(Qt::PlainText);
+        msgBox.exec();
     }
 }
 
@@ -502,6 +506,7 @@ RoleEditor::RoleEditor(QWidget *parent)
 
     layout->addWidget(m_label);
     m_label->setAutoFillBackground(true);
+    m_label->setTextFormat(Qt::PlainText);
     m_label->setIndent(3); // same value as textMargin in QItemDelegate
     setFocusProxy(m_label);
 

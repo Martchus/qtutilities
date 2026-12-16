@@ -126,6 +126,9 @@
            <property name="text">
             <string>application name</string>
            </property>
+           <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+           </property>
            <property name="alignment">
             <set>Qt::AlignCenter</set>
            </property>
@@ -135,6 +138,9 @@
           <widget class="QLabel" name="versionLabel">
            <property name="text">
             <string>version</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::PlainText</enum>
            </property>
            <property name="alignment">
             <set>Qt::AlignCenter</set>
@@ -162,6 +168,9 @@
            <property name="text">
             <string>description</string>
            </property>
+           <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+           </property>
            <property name="alignment">
             <set>Qt::AlignCenter</set>
            </property>
@@ -183,6 +192,9 @@
            </property>
            <property name="text">
             <string>website link</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::RichText</enum>
            </property>
            <property name="alignment">
             <set>Qt::AlignCenter</set>
@@ -225,6 +237,9 @@
            <property name="text">
             <string>creators</string>
            </property>
+           <property name="textFormat">
+            <enum>Qt::RichText</enum>
+           </property>
            <property name="alignment">
             <set>Qt::AlignCenter</set>
            </property>
@@ -251,6 +266,9 @@
            </property>
            <property name="text">
             <string>Using Qt</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::RichText</enum>
            </property>
            <property name="alignment">
             <set>Qt::AlignCenter</set>

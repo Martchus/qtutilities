@@ -1522,12 +1522,14 @@ QWidget *UpdateOptionPage::setupWidget()
         updateLatestVersion();
         QObject::connect(ui()->checkNowPushButton, &QPushButton::clicked, m_p->updateHandler->notifier(), &UpdateNotifier::checkForUpdate);
         QObject::connect(ui()->updatePushButton, &QPushButton::clicked, widget, [this, widget] {
-            if (const auto preCheckError = m_p->updateHandler->preCheck(); preCheckError.isEmpty()
-                || QMessageBox::critical(widget, QCoreApplication::applicationName(),
-                       QCoreApplication::translate("QtGui::UpdateOptionPage", "<p>%1</p><p><strong>Try the update nevertheless?</strong></p>")
-                           .arg(preCheckError),
-                       QMessageBox::Yes | QMessageBox::No)
-                    == QMessageBox::Yes) {
+            if (const auto preCheckError = m_p->updateHandler->preCheck(); preCheckError.isEmpty() || [widget, &preCheckError] {
+                    auto msgBox = QMessageBox(QMessageBox::Critical, QCoreApplication::applicationName(),
+                        QCoreApplication::translate("QtGui::UpdateOptionPage", "<p>%1</p><p><strong>Try the update nevertheless?</strong></p>")
+                            .arg(preCheckError.toHtmlEscaped()),
+                        QMessageBox::Yes | QMessageBox::No, widget);
+                    msgBox.setTextFormat(Qt::RichText);
+                    return msgBox.exec() == QMessageBox::Yes;
+                }()) {
                 m_p->updateHandler->performUpdate();
             }
         });
@@ -1578,6 +1580,7 @@ QWidget *UpdateOptionPage::setupWidget()
     label->setWindowTitle(QCoreApplication::translate("QtGui::UpdateOptionPage", "Updating"));
     label->setAlignment(Qt::AlignCenter);
     label->setWordWrap(true);
+    label->setTextFormat(Qt::PlainText);
 #ifdef QT_UTILITIES_SETUP_TOOLS_ENABLED
     label->setText(QCoreApplication::translate("QtUtilities::UpdateOptionPage", "Checking for updates is not supported on this platform."));
 #else
@@ -1626,6 +1629,7 @@ VerificationErrorMessageBox::VerificationErrorMessageBox()
     setStandardButtons(QMessageBox::Cancel | QMessageBox::Ignore);
     setDefaultButton(QMessageBox::Cancel);
     setIcon(QMessageBox::Critical);
+    setTextFormat(Qt::RichText);
 #endif
 }
 
@@ -1654,7 +1658,7 @@ int VerificationErrorMessageBox::execForError(QString &errorMessage, const QStri
 void VerificationErrorMessageBox::openForError(const QString &errorMessage, const QString &explanation)
 {
 #ifdef QT_UTILITIES_SETUP_TOOLS_ENABLED
-    setText(tr("<p>The signature of the downloaded executable could not be verified: %1</p>").arg(errorMessage) + explanation);
+    setText(tr("<p>The signature of the downloaded executable could not be verified: %1</p>").arg(errorMessage.toHtmlEscaped()) + explanation);
     open();
 #else
     Q_UNUSED(errorMessage)
