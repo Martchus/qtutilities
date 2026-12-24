@@ -45,14 +45,14 @@
         <source>**Release notes of version %1:**
 
 </source>
-        <translation>**Notes de version pour la version %1 :**
+        <translation>**Notes de version de %1 :**
 
 </translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1578"/>
         <source>Updating</source>
-        <translation>Mise à jour en cours</translation>
+        <translation>Mise à jour</translation>
     </message>
 </context>
 <context>
