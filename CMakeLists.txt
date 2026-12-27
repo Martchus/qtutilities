@@ -121,7 +121,11 @@ option(
 option(QUICK_GUI_WIDGETS_DIALOGS "enables Qt Widgets based dialogs for the Qt Quick GUI" OFF)
 if (QUICK_GUI_WIDGETS_DIALOGS)
     list(APPEND ADDITIONAL_HEADER_FILES quick/widgetsdialogs.h)
+    set(DEFAULT_QUICK_GUI ON)
+else ()
+    set(DEFAULT_QUICK_GUI OFF)
 endif ()
+option(QUICK_GUI "enables/disables building the Qt Quick GUI: yes or no (default)" ${DEFAULT_QUICK_GUI})
 
 # find c++utilities
 set(CPP_UTILITIES_REQUIRED_VERSION 5.39.0)
