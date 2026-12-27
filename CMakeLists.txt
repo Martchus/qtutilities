@@ -13,6 +13,8 @@ set(META_VERSION_MINOR 24)
 set(META_VERSION_PATCH 1)
 set(META_APP_VERSION ${META_VERSION_MAJOR}.${META_VERSION_MINOR}.${META_VERSION_PATCH})
 set(META_GUI_OPTIONAL ON)
+set(META_HAS_QUICK_GUI ON)
+set(META_USE_QQC2 ON)
 
 # link explicitly against Qt Gui
 list(APPEND ADDITIONAL_QT_MODULES Gui)
@@ -115,6 +117,11 @@ option(
     SETUP_TOOLS
     "enables setup tools; needs c++utilities built with USE_LIBARCHIVE option; makes likely sense to disable when distributing via a package"
     OFF)
+
+option(QUICK_GUI_WIDGETS_DIALOGS "enables Qt Widgets based dialogs for the Qt Quick GUI" OFF)
+if (QUICK_GUI_WIDGETS_DIALOGS)
+    list(APPEND ADDITIONAL_HEADER_FILES quick/widgetsdialogs.h)
+endif ()
 
 # find c++utilities
 set(CPP_UTILITIES_REQUIRED_VERSION 5.39.0)
@@ -237,6 +244,56 @@ set(META_PUBLIC_QT_MODULES Core ${ADDITIONAL_QT_MODULES})
 # include further modules to apply configuration
 include(QtConfig)
 include(WindowsResources)
+
+if (QUICK_GUI)
+    find_package("${QT_PACKAGE_PREFIX}Qml" "${META_QT_VERSION}")
+    set(CMAKE_AUTOMOC ON)
+    set(CMAKE_AUTORCC ON)
+    set(CMAKE_AUTOUIC ON)
+    if (BUILD_SHARED_LIBS)
+        set(META_LIBRARY_TYPE SHARED)
+        set(PLUGIN_ARG NO_PLUGIN)
+    else ()
+        set(META_LIBRARY_TYPE STATIC)
+        set(PLUGIN_ARG)
+    endif ()
+    set(QML_SOURCES)
+    if (QUICK_GUI_WIDGETS_DIALOGS)
+        set(QML_SOURCES quick/widgetsdialogs.h quick/widgetsdialogs.cpp)
+    endif ()
+    qt_policy(SET QTP0001 NEW)
+    qt_policy(SET QTP0004 NEW)
+    qt_add_qml_module(
+        ${META_TARGET_NAME}
+        URI
+        "QtUtilities"
+        VERSION
+        1.0
+        ${META_LIBRARY_TYPE}
+        OUTPUT_DIRECTORY
+        "${CMAKE_CURRENT_BINARY_DIR}/QtUtilities"
+        SOURCES
+        ${QML_SOURCES}
+        RESOURCE_PREFIX
+        "/qt/qml/"
+        ${PLUGIN_ARG}
+        NO_PLUGIN_OPTIONAL)
+    if (NOT BUILD_SHARED_LIBS)
+        list(APPEND PUBLIC_LIBRARIES ${META_TARGET_NAME}plugin)
+        list(APPEND BUNDLED_TARGETS ${META_TARGET_NAME}plugin ${META_TARGET_NAME}plugin_init)
+    endif ()
+    get_target_property(REQUIRED_TARGETS "${META_TARGET_NAME}" INTERFACE_LINK_LIBRARIES)
+    foreach (REQUIRED_TARGET ${REQUIRED_TARGETS})
+        if ("${REQUIRED_TARGET}" MATCHES ".*(${META_TARGET_NAME}_resources_[0-9]+).*")
+            list(APPEND BUNDLED_TARGETS "${CMAKE_MATCH_1}")
+        endif ()
+    endforeach ()
+    set_property(
+        SOURCE "${CMAKE_CURRENT_BINARY_DIR}/${META_TARGET_NAME}_qmltyperegistrations.cpp"
+        APPEND
+        PROPERTY INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/quick")
+endif ()
+
 include(LibraryTarget)
 include(Doxygen)
 include(ConfigHeader)
