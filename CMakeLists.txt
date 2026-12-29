@@ -129,12 +129,17 @@ option(
     "enables setup tools; needs c++utilities built with USE_LIBARCHIVE option; makes likely sense to disable when distributing via a package"
     OFF)
 
-option(QUICK_GUI_WIDGETS_DIALOGS "enables Qt Widgets based dialogs for the Qt Quick GUI" OFF)
-if (QUICK_GUI_WIDGETS_DIALOGS)
-    list(APPEND ADDITIONAL_HEADER_FILES quick/widgetsdialogs.h)
+# configure whether to compile utilities for Qt Quick
+if (QT_MAJOR_VERSION GREATER_EQUAL 6)
     set(DEFAULT_QUICK_GUI ON)
 else ()
     set(DEFAULT_QUICK_GUI OFF)
+endif ()
+option(QUICK_GUI_WIDGETS_DIALOGS "enables Qt Widgets based dialogs for the Qt Quick GUI" OFF)
+if (QUICK_GUI_WIDGETS_DIALOGS)
+    list(APPEND ADDITIONAL_HEADER_FILES quick/widgetsdialogs.h)
+else ()
+
 endif ()
 option(QUICK_GUI "enables/disables building the Qt Quick GUI: yes or no (default)" ${DEFAULT_QUICK_GUI})
 
