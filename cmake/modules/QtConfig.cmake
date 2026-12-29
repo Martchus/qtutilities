@@ -630,9 +630,12 @@ if (ENABLE_QT_TRANSLATIONS AND TS_FILES)
     # add target for automatic translation
     find_host_tool(
         translator
-        OUTPUT_VARIABLE TRANSLATOR_PATH
-        FOUND_VARIABLE TRANSLATOR_FOUND
-        LIBEXEC_DIR "${QT_UTILITIES_LIBEXEC_DIR}")
+        OUTPUT_VARIABLE
+        TRANSLATOR_PATH
+        FOUND_VARIABLE
+        TRANSLATOR_FOUND
+        LIBEXEC_DIR
+        "${QT_UTILITIES_LIBEXEC_DIR}")
     set(TRANSLATOR_URL
         ""
         CACHE STRING "specifies API URL passed to translator")
@@ -736,9 +739,12 @@ if (REQUIRED_ICONS)
         CACHE PATH "specifies the search path for icon themes to be built-in")
     find_host_tool(
         icontool
-        OUTPUT_VARIABLE ICONTOOL_PATH
-        FOUND_VARIABLE ICONTOOL_FOUND
-        LIBEXEC_DIR "${QT_UTILITIES_LIBEXEC_DIR}")
+        OUTPUT_VARIABLE
+        ICONTOOL_PATH
+        FOUND_VARIABLE
+        ICONTOOL_FOUND
+        LIBEXEC_DIR
+        "${QT_UTILITIES_LIBEXEC_DIR}")
     option(BUILTIN_ICON_THEMES_IN_LIBRARIES "specifies whether icon themes should also be built-in when building libraries"
            OFF)
     option(BUILTIN_ICON_THEMES_ERROR_ON_MISSING_ICON

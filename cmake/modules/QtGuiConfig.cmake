@@ -108,10 +108,14 @@ function (qt_utilities_change_qt_quick_controls_style QML_FILES_VARIABLE)
     include(Tooling)
     find_host_tool(
         substool
-        OUTPUT_VARIABLE SUBST_TOOL
-        DEPENDS_VARIABLE SUBST_TOOL_DEPENDS
-        LIBEXEC_DIR "${CPP_UTILITIES_LIBEXEC_DIR}"
-        FALLBACK_PROGRAMS perl
+        OUTPUT_VARIABLE
+        SUBST_TOOL
+        DEPENDS_VARIABLE
+        SUBST_TOOL_DEPENDS
+        LIBEXEC_DIR
+        "${CPP_UTILITIES_LIBEXEC_DIR}"
+        FALLBACK_PROGRAMS
+        perl
         REQUIRED)
     if (QUICK_GUI_CONTROLS_STYLE STREQUAL "dynamic")
         set(OVERRIDE "QtQuick.Controls")
@@ -169,14 +173,13 @@ macro (qt_utilities_configure_qt_quick_controls DEFAULT_STYLE RELEVANT_SOURCES)
     else ()
         set(QUICK_GUI_CONTROLS_COMPILE_TIME_STYLE "${QUICK_GUI_CONTROLS_SELECTED_STYLE}")
     endif ()
-    # determine the name of the Qt module for the selected style; note that it
-    # does not always match the style name used by QQuickStyle and QML imports,
-    # e.g. the module for the style "macOS" is called "QuickControls2Macos"
+    # determine the name of the Qt module for the selected style; note that it does not always match the style name used by
+    # QQuickStyle and QML imports, e.g. the module for the style "macOS" is called "QuickControls2Macos"
     if (QUICK_GUI_CONTROLS_SELECTED_STYLE STREQUAL "macOS")
         set(QUICK_GUI_CONTROLS_SELECTED_STYLE_MODULE "Macos")
     elseif (QUICK_GUI_CONTROLS_SELECTED_STYLE STREQUAL "iOS")
         set(QUICK_GUI_CONTROLS_SELECTED_STYLE_MODULE "IOS")
-    else()
+    else ()
         set(QUICK_GUI_CONTROLS_SELECTED_STYLE_MODULE "${QUICK_GUI_CONTROLS_SELECTED_STYLE}")
     endif ()
     if (QUICK_GUI_CONTROLS_SELECTED_STYLE STREQUAL "dynamic" OR QUICK_GUI_CONTROLS_SELECTED_STYLE STREQUAL "FluentWinUI3")

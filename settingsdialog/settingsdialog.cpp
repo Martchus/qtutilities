@@ -326,8 +326,7 @@ bool SettingsDialog::apply()
             } else {
                 for (const QString &error : errors) {
                     errorMessage.append(QStringLiteral("<li><i>") % category->displayName().toHtmlEscaped() % QLatin1Char('/')
-                        % page->widget()->windowTitle().toHtmlEscaped() % QStringLiteral("</i>: ") % error.toHtmlEscaped()
-                        % QStringLiteral("</li>"));
+                        % page->widget()->windowTitle().toHtmlEscaped() % QStringLiteral("</i>: ") % error.toHtmlEscaped() % QStringLiteral("</li>"));
                 }
                 errors.clear();
             }
