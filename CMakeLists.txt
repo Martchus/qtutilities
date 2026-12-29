@@ -94,8 +94,13 @@ set(WIDGETS_UI_FILES
 set(WIDGETS_RES_FILES resources/qtutilsicons.qrc)
 set(QT_TESTS)
 set(CMAKE_MODULE_FILES
-    cmake/modules/QtConfig.cmake cmake/modules/QtGuiConfig.cmake cmake/modules/QtLinkage.cmake
-    cmake/modules/QtWebViewProviderConfig.cmake cmake/modules/QtJsProviderConfig.cmake cmake/modules/QtUtilitiesIcons.cmake)
+    cmake/modules/QtConfig.cmake
+    cmake/modules/QtGuiConfig.cmake
+    cmake/modules/QtPackagePrefix.cmake
+    cmake/modules/QtLinkage.cmake
+    cmake/modules/QtWebViewProviderConfig.cmake
+    cmake/modules/QtJsProviderConfig.cmake
+    cmake/modules/QtUtilitiesIcons.cmake)
 set(CMAKE_TEMPLATE_FILES cmake/templates/qtconfig.h.in cmake/templates/webviewdefs.h.in cmake/templates/webviewincludes.h.in
                          cmake/templates/jsdefs.h.in cmake/templates/jsincludes.h.in)
 
@@ -114,6 +119,9 @@ set(SCRIPT_FILES scripts/required_icons.sh)
 
 # allow including CMake modules from own project directory
 set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules" "${CMAKE_MODULE_PATH}")
+
+# determine Qt version based on the package prefix
+include(QtPackagePrefix)
 
 # configure whether setup tools are enabled
 option(
