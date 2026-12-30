@@ -5,10 +5,14 @@ set(META_PROJECT_NAME qtquickutilities)
 set(META_PROJECT_VARNAME QT_QUICK_UTILITIES)
 set(META_APP_NAME "Qt Quick Utilities")
 set(META_APP_DESCRIPTION "Common Qt Quick related C++ classes and routines used by my applications")
-set(META_HEADER_ONLY_LIB OFF) # we have no regular headers/sources but a QML module
+set(META_HEADER_ONLY_LIB OFF)
 set(META_GUI_OPTIONAL ON)
 set(META_HAS_QUICK_GUI ON)
 set(META_USE_QQC2 OFF)
+
+# add project files
+set(HEADER_FILES utils.h)
+set(SRC_FILES utils.cpp)
 
 # configure whether to compile Qt Widgets based dialogs for Qt Quick
 option(QUICK_GUI_WIDGETS_DIALOGS "enables Qt Widgets based dialogs for the Qt Quick GUI" OFF)
