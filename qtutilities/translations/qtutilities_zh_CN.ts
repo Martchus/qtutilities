@@ -58,7 +58,7 @@
         <translation type="vanished">&lt;strong&gt;版本 %1 的发布说明：&lt;/strong&gt;&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1578"/>
+        <location filename="../setup/updater.cpp" line="1580"/>
         <source>Updating</source>
         <translation>更新</translation>
     </message>
@@ -104,27 +104,27 @@
         <translation>应用名称</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="137"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="140"/>
         <source>version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="163"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="169"/>
         <source>description</source>
         <translation>描述</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="185"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="194"/>
         <source>website link</source>
         <translation>网站链接</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="226"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="238"/>
         <source>creators</source>
         <translation>创作者</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="253"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="268"/>
         <source>Using Qt</source>
         <translation>使用 Qt</translation>
     </message>
@@ -153,7 +153,7 @@
     <name>QtUtilities::EnterPasswordDialog</name>
     <message>
         <location filename="../enterpassworddialog/enterpassworddialog.ui" line="12"/>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="51"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="54"/>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="183"/>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="198"/>
         <source>Enter the password</source>
@@ -180,42 +180,42 @@
         <translation type="vanished">不使用密码</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="64"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="71"/>
         <source>User name</source>
         <translation>用户名</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="86"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="93"/>
         <source>Password</source>
         <translation>密码</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="102"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="109"/>
         <source>Repeat password</source>
         <translation>重复密码</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="130"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="137"/>
         <source>Show password</source>
         <translation>显示密码</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="137"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="144"/>
         <source>Don&apos;t use a password</source>
         <translation>不使用密码</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="213"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="223"/>
         <source>Capslock is active</source>
         <translation>大写键已激活</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="239"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="249"/>
         <source>Abort</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="253"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="263"/>
         <source>Confirm</source>
         <translation>确认</translation>
     </message>
@@ -314,12 +314,12 @@
         <translation>读取调色板时出错</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="206"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="208"/>
         <source>Save palette</source>
         <translation>保存调色板</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="214"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="216"/>
         <source>Error writing palette</source>
         <translation>写入调色板时出错</translation>
     </message>
@@ -327,22 +327,22 @@
 <context>
     <name>QtUtilities::PaletteModel</name>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="417"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="421"/>
         <source>Color Role</source>
         <translation>颜色用途</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="419"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="423"/>
         <source>Active</source>
         <translation>激活</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="421"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="425"/>
         <source>Inactive</source>
         <translation>未激活</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="423"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="427"/>
         <source>Disabled</source>
         <translation>已禁用</translation>
     </message>
@@ -460,22 +460,22 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <translation>SSL 后端</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="149"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="158"/>
         <source>Application path</source>
         <translation>应用程序路径</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="97"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="100"/>
         <source>Settings file path</source>
         <translation>设置文件路径</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="104"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="107"/>
         <source>Platform</source>
         <translation>平台</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="195"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="204"/>
         <source>These settings take effect after restarting the application.</source>
         <translation>这些设置在重新启动应用程序后生效。</translation>
     </message>
@@ -672,22 +672,22 @@ These settings might be overwritten by your Qt platform integration plugin and h
 <context>
     <name>QtUtilities::UpdateOptionPage</name>
     <message>
-        <location filename="../setup/updater.cpp" line="1582"/>
+        <location filename="../setup/updater.cpp" line="1585"/>
         <source>Checking for updates is not supported on this platform.</source>
         <translation>此平台不支持检查更新。</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1584"/>
+        <location filename="../setup/updater.cpp" line="1587"/>
         <source>This build of %1 has automatic updates disabled. You may update the application in an automated way via your package manager, though.</source>
         <translation>%1 的此内部版本已禁用自动更新。不过，您可以通过包管理器以自动方式更新应用程序。</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1605"/>
+        <location filename="../setup/updater.cpp" line="1608"/>
         <source>no new version available for download</source>
         <translation>没有新版本可供下载</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1606"/>
+        <location filename="../setup/updater.cpp" line="1609"/>
         <source>latest version provides no build for the current platform yet</source>
         <translation>最新版本尚未提供适用于当前平台的构建</translation>
     </message>
@@ -696,12 +696,12 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <translation type="vanished">新版本可用，但尚未为当前平台构建</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1610"/>
+        <location filename="../setup/updater.cpp" line="1613"/>
         <source>for latest build: </source>
         <translation>对于最新构建：</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1616"/>
+        <location filename="../setup/updater.cpp" line="1619"/>
         <source>Update to latest available build</source>
         <translation>更新到最新可用构建</translation>
     </message>
@@ -711,17 +711,17 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <translation>版本更新</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="206"/>
+        <location filename="../setup/updateoptionpage.ui" line="212"/>
         <source>Latest version</source>
         <translation>最新版本</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="80"/>
+        <location filename="../setup/updateoptionpage.ui" line="86"/>
         <source>Download</source>
         <translation>下载地址</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="189"/>
+        <location filename="../setup/updateoptionpage.ui" line="195"/>
         <source>Version in use</source>
         <translation>当前版本</translation>
     </message>
@@ -731,30 +731,30 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <translation>检查间隔</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="70"/>
+        <location filename="../setup/updateoptionpage.ui" line="76"/>
         <source>Check for new versions regularly</source>
         <translation>定期检查新版本</translation>
     </message>
     <message>
         <location filename="../setup/updateoptionpage.ui" line="38"/>
-        <location filename="../setup/updateoptionpage.ui" line="58"/>
-        <location filename="../setup/updateoptionpage.ui" line="216"/>
+        <location filename="../setup/updateoptionpage.ui" line="61"/>
+        <location filename="../setup/updateoptionpage.ui" line="222"/>
         <source>unknown</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="144"/>
+        <location filename="../setup/updateoptionpage.ui" line="150"/>
         <source>Check for new version</source>
         <translation>检查新版本</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="164"/>
-        <location filename="../setup/updater.cpp" line="1615"/>
+        <location filename="../setup/updateoptionpage.ui" line="170"/>
+        <location filename="../setup/updater.cpp" line="1618"/>
         <source>Update to latest version</source>
         <translation>更新到最新版本</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="95"/>
+        <location filename="../setup/updateoptionpage.ui" line="101"/>
         <source>only on startup</source>
         <translation>仅在启动时</translation>
     </message>
@@ -763,52 +763,52 @@ These settings might be overwritten by your Qt platform integration plugin and h
         <translation type="vanished"> 分钟</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="98"/>
+        <location filename="../setup/updateoptionpage.ui" line="104"/>
         <source>every </source>
         <translation>每隔 </translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="109"/>
+        <location filename="../setup/updateoptionpage.ui" line="115"/>
         <source>minutes</source>
         <translation>分钟</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="114"/>
+        <location filename="../setup/updateoptionpage.ui" line="120"/>
         <source>hours</source>
         <translation>小时</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="119"/>
+        <location filename="../setup/updateoptionpage.ui" line="125"/>
         <source>days</source>
         <translation>天</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="154"/>
+        <location filename="../setup/updateoptionpage.ui" line="160"/>
         <source>Show release notes</source>
         <translation>显示发布说明</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="199"/>
+        <location filename="../setup/updateoptionpage.ui" line="205"/>
         <source>Consider pre-releases</source>
         <translation>尝试预发布版本</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="232"/>
+        <location filename="../setup/updateoptionpage.ui" line="238"/>
         <source>Pre-releases</source>
         <translation>预发布版本</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="242"/>
+        <location filename="../setup/updateoptionpage.ui" line="248"/>
         <source>Consider drafts</source>
         <translation>尝试草案版本</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="295"/>
+        <location filename="../setup/updateoptionpage.ui" line="307"/>
         <source>Abort</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="305"/>
+        <location filename="../setup/updateoptionpage.ui" line="317"/>
         <source>Restart to apply</source>
         <translation>重新启动以应用</translation>
     </message>
@@ -919,7 +919,7 @@ These settings might be overwritten by your Qt platform integration plugin and h
 <context>
     <name>QtUtilities::VerificationErrorMessageBox</name>
     <message>
-        <location filename="../setup/updater.cpp" line="1657"/>
+        <location filename="../setup/updater.cpp" line="1661"/>
         <source>&lt;p&gt;The signature of the downloaded executable could not be verified: %1&lt;/p&gt;</source>
         <translation>&lt;p&gt;无法验证下载的可执行文件的签名：%1&lt;/p&gt;</translation>
     </message>

@@ -41,7 +41,7 @@ Makefile*
 /doc
 
 # clang-format
-/.clang-format
+.clang-format
 
 # clangd
 compile_commands.json

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="ja_JP">
+<TS version="2.1" language="pt_BR">
 <context>
     <name>QObject</name>
     <message>
         <location filename="../widgets/buttonoverlay.cpp" line="143"/>
         <source>Clear</source>
-        <translation>消去</translation>
+        <translation>Limpar</translation>
     </message>
 </context>
 <context>
@@ -14,7 +14,7 @@
     <message>
         <location filename="../resources/qtconfigarguments.cpp" line="193"/>
         <source>This application requires Windows 10, version 1809 or newer. The current Windows version is older so the application might not work correctly.</source>
-        <translation>このアプリケーションはWindows 10 バージョン1809以降が必要です。現在のWindowsバージョンは古いため、アプリケーションが正しく動作しない可能性があります。</translation>
+        <translation>Este aplicativo requer o Windows 10, versão 1809 ou mais recente. A versão atual do Windows é mais antiga, então o aplicativo pode não funcionar corretamente.</translation>
     </message>
 </context>
 <context>
@@ -22,19 +22,15 @@
     <message>
         <location filename="../settingsdialog/qtsettings.cpp" line="631"/>
         <source>recognized by Qt as</source>
-        <translation>Qt によって認識</translation>
+        <translation>reconhecido pelo Qt como</translation>
     </message>
 </context>
 <context>
     <name>QtGui::QtOptionCategory</name>
     <message>
-        <source>Qt</source>
-        <translation type="vanished">Qt</translation>
-    </message>
-    <message>
         <location filename="../settingsdialog/qtsettings.cpp" line="485"/>
         <source>User interface</source>
-        <translation>ユーザーインターフェース</translation>
+        <translation>Interface do usuário</translation>
     </message>
 </context>
 <context>
@@ -42,21 +38,21 @@
     <message>
         <location filename="../setup/updater.cpp" line="1527"/>
         <source>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Try the update nevertheless?&lt;/strong&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;&lt;strong&gt;更新を続行しますか?&lt;/strong&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Tentar a atualização mesmo assim?&lt;/strong&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1498"/>
         <source>**Release notes of version %1:**
 
 </source>
-        <translation>**バージョンのリリースノート %1:**
+        <translation>**Notas da versão %1:**
 
 </translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1578"/>
+        <location filename="../setup/updater.cpp" line="1580"/>
         <source>Updating</source>
-        <translation>更新中</translation>
+        <translation>Atualizando</translation>
     </message>
 </context>
 <context>
@@ -64,26 +60,22 @@
     <message>
         <location filename="../resources/resources.cpp" line="502"/>
         <source>unable to access file</source>
-        <translation>ファイルにアクセスできません</translation>
+        <translation>não foi possível acessar o arquivo</translation>
     </message>
     <message>
         <location filename="../resources/resources.cpp" line="505"/>
         <source>file has invalid format</source>
-        <translation>ファイルの形式が無効です</translation>
+        <translation>o arquivo tem um formato inválido</translation>
     </message>
     <message>
         <location filename="../resources/resources.cpp" line="508"/>
         <source>unknown error</source>
-        <translation>不明なエラー</translation>
+        <translation>erro desconhecido</translation>
     </message>
     <message>
         <location filename="../resources/resources.cpp" line="510"/>
         <source>Unable to sync settings from &quot;%1&quot;: %2</source>
-        <translation>&quot;%1&quot; から設定を同期できません : %2</translation>
-    </message>
-    <message>
-        <source>&lt;p&gt;The signature of the downloaded executable could not be verified: %1&lt;/p&gt;</source>
-        <translation type="obsolete">&lt;p&gt;ダウンロードした実行ファイルの署名を検証できませんでした : %1&lt;/p&gt;</translation>
+        <translation>Não foi possível sincronizar as configurações de &quot;%1&quot;: %2</translation>
     </message>
 </context>
 <context>
@@ -92,154 +84,134 @@
         <location filename="../aboutdialog/aboutdialog.ui" line="24"/>
         <location filename="../aboutdialog/aboutdialog.cpp" line="139"/>
         <source>About</source>
-        <translation>Qt Utilities について</translation>
+        <translation>Sobre</translation>
     </message>
     <message>
         <location filename="../aboutdialog/aboutdialog.ui" line="127"/>
         <source>application name</source>
-        <translation>アプリケーション名</translation>
+        <translation>nome do app</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="137"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="140"/>
         <source>version</source>
-        <translation>バージョン</translation>
+        <translation>versão</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="163"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="169"/>
         <source>description</source>
-        <translation>説明</translation>
+        <translation>descrição</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="185"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="194"/>
         <source>website link</source>
-        <translation>ウェブサイトへのリンク</translation>
+        <translation>link do site</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="226"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="238"/>
         <source>creators</source>
-        <translation>作成者</translation>
+        <translation>criadores</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="253"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="268"/>
         <source>Using Qt</source>
-        <translation>Qtの使用</translation>
+        <translation>Usando o Qt</translation>
     </message>
     <message>
         <location filename="../aboutdialog/aboutdialog.cpp" line="62"/>
         <source>developed by %1</source>
-        <translation>開発者 : %1</translation>
+        <translation>desenvolvido por %1</translation>
     </message>
     <message>
         <location filename="../aboutdialog/aboutdialog.cpp" line="75"/>
         <source>Linked against:</source>
-        <translation>リンク先 :</translation>
+        <translation>Vinculado a:</translation>
     </message>
     <message>
         <location filename="../aboutdialog/aboutdialog.cpp" line="80"/>
         <source>For updates and bug reports visit the &lt;a href=&quot;%1&quot; style=&quot;text-decoration: underline; color: palette(link);&quot;&gt;project website&lt;/a&gt;.</source>
-        <translation>アップデートとバグレポートについては、 &lt;a href=&quot;%1&quot; style=&quot;text-decoration: underline; color: palette(link);&quot;&gt;プロジェクトのウェブサイト&lt;/a&gt;をご覧ください。</translation>
+        <translation>Para atualizações e relatórios de bugs, visite o &lt;a href=&quot;%1&quot; style=&quot;text-decoration: underline; color: palette(link);&quot;&gt;site do projeto&lt;/a&gt;.</translation>
     </message>
     <message>
         <location filename="../aboutdialog/aboutdialog.cpp" line="99"/>
         <source>Using &lt;a href=&quot;qtversion&quot;&gt;Qt %1&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;qtversion&quot;&gt;Qt %1&lt;/a&gt; の使用</translation>
+        <translation>Usando o &lt;a href=&quot;qtversion&quot;&gt;Qt %1&lt;/a&gt;</translation>
     </message>
 </context>
 <context>
     <name>QtUtilities::EnterPasswordDialog</name>
     <message>
         <location filename="../enterpassworddialog/enterpassworddialog.ui" line="12"/>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="51"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="54"/>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="183"/>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="198"/>
         <source>Enter the password</source>
-        <translation>パスワードの入力</translation>
+        <translation>Informe a senha</translation>
     </message>
     <message>
-        <source>user name</source>
-        <translation type="vanished">ユーザー名</translation>
-    </message>
-    <message>
-        <source>password</source>
-        <translation type="vanished">パスワード</translation>
-    </message>
-    <message>
-        <source>repeat password</source>
-        <translation type="vanished">パスワードの確認</translation>
-    </message>
-    <message>
-        <source>show password</source>
-        <translation type="vanished">パスワードを表示</translation>
-    </message>
-    <message>
-        <source>don&apos;t use a password</source>
-        <translation type="vanished">パスワードを使用しない</translation>
-    </message>
-    <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="64"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="71"/>
         <source>User name</source>
-        <translation>ユーザー名</translation>
+        <translation>Nome de usuário</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="86"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="93"/>
         <source>Password</source>
-        <translation>パスワード</translation>
+        <translation>Senha</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="102"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="109"/>
         <source>Repeat password</source>
-        <translation>パスワードの確認</translation>
-    </message>
-    <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="130"/>
-        <source>Show password</source>
-        <translation>パスワードを表示</translation>
+        <translation>Repita a senha</translation>
     </message>
     <message>
         <location filename="../enterpassworddialog/enterpassworddialog.ui" line="137"/>
+        <source>Show password</source>
+        <translation>Mostrar senha</translation>
+    </message>
+    <message>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="144"/>
         <source>Don&apos;t use a password</source>
-        <translation>パスワードを使用しない</translation>
+        <translation>Não usar senha</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="213"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="223"/>
         <source>Capslock is active</source>
-        <translation>Caps Lockがオンです</translation>
+        <translation>Caps Lock está ativado</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="239"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="249"/>
         <source>Abort</source>
-        <translation>中止</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="253"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="263"/>
         <source>Confirm</source>
-        <translation>確認</translation>
+        <translation>Confirmar</translation>
     </message>
     <message>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="183"/>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="198"/>
         <source>Enter the new password</source>
-        <translation>新しいパスワードの入力</translation>
+        <translation>Informe a nova senha</translation>
     </message>
     <message>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="289"/>
         <source>You didn&apos;t enter a user name.</source>
-        <translation>ユーザー名が入力されていません。</translation>
+        <translation>Você não informou um nome de usuário.</translation>
     </message>
     <message>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="291"/>
         <source>You didn&apos;t enter a password.</source>
-        <translation>パスワードが入力されていません。</translation>
+        <translation>Você não informou uma senha.</translation>
     </message>
     <message>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="296"/>
         <source>You have to enter the new password twice to ensure you enterd it correct.</source>
-        <translation>正しく入力したことを確認するために、新しいパスワードを 2 回入力する必要があります。</translation>
+        <translation>Você precisa informar a nova senha duas vezes para garantir que a digitou corretamente.</translation>
     </message>
     <message>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="299"/>
         <source>You mistyped the password.</source>
-        <translation>パスワードを間違って入力しました。</translation>
+        <translation>Você digitou a senha errada.</translation>
     </message>
 </context>
 <context>
@@ -247,100 +219,100 @@
     <message>
         <location filename="../paletteeditor/paletteeditor.ui" line="20"/>
         <source>Edit Palette</source>
-        <translation>パレットの編集</translation>
+        <translation>Editar paleta</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.ui" line="53"/>
         <source>Tune Palette</source>
-        <translation>パレットの調整</translation>
+        <translation>Ajustar paleta</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.ui" line="84"/>
         <source>Show Detai&amp;ls</source>
-        <translation>詳細を表示(&amp;L)</translation>
+        <translation>Mostrar &amp;detalhes</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.ui" line="91"/>
         <source>&amp;Compute Details</source>
-        <translation>計算の詳細(&amp;C)</translation>
+        <translation>&amp;Calcular detalhes</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.ui" line="101"/>
         <source>Quick</source>
-        <translation>クイック</translation>
+        <translation>Rápido</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="46"/>
         <source>Save…</source>
-        <translation>保存…</translation>
+        <translation>Salvar…</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="48"/>
         <source>Load…</source>
-        <translation>読み込み…</translation>
+        <translation>Carregar…</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="155"/>
         <source>Color palette configuration (*.ini)</source>
-        <translation>カラーパレットの設定 (*.ini)</translation>
+        <translation>Configuração de paleta de cores (*.ini)</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="162"/>
         <source>Unable to load &quot;%1&quot;.</source>
-        <translation>&quot;%1&quot; を読み込めません。</translation>
+        <translation>Não foi possível carregar &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="167"/>
         <source>&quot;%1&quot; does not contain a valid palette.</source>
-        <translation>&quot;%1&quot; には有効なパレットが含まれていません。</translation>
+        <translation>&quot;%1&quot; não contém uma paleta válida.</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="180"/>
         <source>Unable to write &quot;%1&quot;.</source>
-        <translation>&quot;%1&quot; を書き込めません。</translation>
+        <translation>Não foi possível gravar &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="188"/>
         <source>Load palette</source>
-        <translation>パレットの読み込み</translation>
+        <translation>Carregar paleta</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="200"/>
         <source>Error reading palette</source>
-        <translation>パレットの読み取りエラー</translation>
+        <translation>Erro ao ler a paleta</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="206"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="208"/>
         <source>Save palette</source>
-        <translation>パレットを保存</translation>
+        <translation>Salvar paleta</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="214"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="216"/>
         <source>Error writing palette</source>
-        <translation>パレットの書き込みエラー</translation>
+        <translation>Erro ao gravar a paleta</translation>
     </message>
 </context>
 <context>
     <name>QtUtilities::PaletteModel</name>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="417"/>
-        <source>Color Role</source>
-        <translation>カラーロール</translation>
-    </message>
-    <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="419"/>
-        <source>Active</source>
-        <translation>アクティブ</translation>
-    </message>
-    <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="421"/>
-        <source>Inactive</source>
-        <translation>非アクティブ</translation>
+        <source>Color Role</source>
+        <translation>Função da cor</translation>
     </message>
     <message>
         <location filename="../paletteeditor/paletteeditor.cpp" line="423"/>
+        <source>Active</source>
+        <translation>Ativo</translation>
+    </message>
+    <message>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="425"/>
+        <source>Inactive</source>
+        <translation>Inativo</translation>
+    </message>
+    <message>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="427"/>
         <source>Disabled</source>
-        <translation>無効</translation>
+        <translation>Desativado</translation>
     </message>
 </context>
 <context>
@@ -349,23 +321,23 @@
         <location filename="../widgets/pathselection.cpp" line="87"/>
         <location filename="../widgets/pathselection.cpp" line="144"/>
         <source>Select ...</source>
-        <translation>選択 ...</translation>
+        <translation>Selecionar ...</translation>
     </message>
     <message>
         <location filename="../widgets/pathselection.cpp" line="92"/>
         <source>Open</source>
-        <translation>開く</translation>
+        <translation>Abrir</translation>
     </message>
     <message>
         <location filename="../widgets/pathselection.cpp" line="95"/>
         <source>Explore</source>
-        <translation>エクスプローラー</translation>
+        <translation>Explorar</translation>
     </message>
     <message>
         <location filename="../widgets/pathselection.cpp" line="131"/>
         <location filename="../widgets/pathselection.cpp" line="133"/>
         <source>Select path</source>
-        <translation>パスの選択</translation>
+        <translation>Selecionar caminho</translation>
     </message>
 </context>
 <context>
@@ -373,54 +345,54 @@
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="6"/>
         <source>Appearance</source>
-        <translation>外観</translation>
+        <translation>Aparência</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="21"/>
         <source>Use system default</source>
-        <translation>システムの既定を使用</translation>
+        <translation>Usar o padrão do sistema</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="34"/>
         <source>Font</source>
-        <translation>フォント</translation>
+        <translation>Fonte</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="71"/>
         <source>More options ...</source>
-        <translation>他のオプション ...</translation>
+        <translation>Mais opções ...</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="93"/>
         <source>Widget style</source>
-        <translation>ウィジェットのスタイル</translation>
+        <translation>Estilo dos widgets</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="132"/>
         <source>Style sheet</source>
-        <translation>スタイルシート</translation>
+        <translation>Folha de estilo</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="162"/>
         <source>Palette</source>
-        <translation>パレット</translation>
+        <translation>Paleta</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="175"/>
         <source>select ...</source>
-        <translation>選択 ...</translation>
+        <translation>selecionar ...</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="195"/>
         <source>Icon theme</source>
-        <translation>アイコンのテーマ</translation>
+        <translation>Tema de ícones</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtappearanceoptionpage.ui" line="249"/>
         <source>These settings take effect after restarting the application.
 These settings might be overwritten by your Qt platform integration plugin and hence have no effect.</source>
-        <translation>これらの設定は、アプリケーションを再起動した後に有効になります。
-これらの設定は、Qtプラットフォーム統合プラグインによって上書きされる可能性があり、効果がない場合があります。</translation>
+        <translation>Estas configurações entram em vigor depois de reiniciar o aplicativo.
+Estas configurações podem ser sobrescritas pelo plugin de integração de plataforma do Qt e, nesse caso, não terão efeito.</translation>
     </message>
 </context>
 <context>
@@ -428,57 +400,57 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../settingsdialog/qtenvoptionpage.ui" line="6"/>
         <source>Environment/paths</source>
-        <translation>環境/パス</translation>
+        <translation>Ambiente/caminhos</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtenvoptionpage.ui" line="37"/>
         <source>Additional plugin directory</source>
-        <translation>追加のプラグイン ディレクトリ</translation>
+        <translation>Diretório de plugins adicional</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtenvoptionpage.ui" line="30"/>
         <source>Additional icon theme search path</source>
-        <translation>追加のアイコンテーマ検索パス</translation>
+        <translation>Caminho de pesquisa adicional para temas de ícones</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtenvoptionpage.ui" line="20"/>
         <source>Additional translation search path</source>
-        <translation>追加の翻訳検索パス</translation>
+        <translation>Caminho de pesquisa adicional para traduções</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtenvoptionpage.ui" line="59"/>
         <source>Further information:</source>
-        <translation>詳細情報：</translation>
+        <translation>Mais informações:</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtenvoptionpage.ui" line="71"/>
         <source>SSL backends</source>
-        <translation>SSLバックエンド</translation>
+        <translation>Back-ends de SSL</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="149"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="158"/>
         <source>Application path</source>
-        <translation>アプリケーションパス</translation>
+        <translation>Caminho do aplicativo</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="97"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="100"/>
         <source>Settings file path</source>
-        <translation>設定ファイルのパス</translation>
+        <translation>Caminho do arquivo de configurações</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="104"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="107"/>
         <source>Platform</source>
-        <translation>プラットフォーム</translation>
+        <translation>Plataforma</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="195"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="204"/>
         <source>These settings take effect after restarting the application.</source>
-        <translation>これらの設定は、アプリケーションを再起動した後に有効になります。</translation>
+        <translation>Estas configurações entram em vigor depois de reiniciar o aplicativo.</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtsettings.cpp" line="667"/>
         <source>unknown</source>
-        <translation>未知</translation>
+        <translation>desconhecido</translation>
     </message>
 </context>
 <context>
@@ -486,22 +458,22 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../settingsdialog/qtlanguageoptionpage.ui" line="6"/>
         <source>Localization</source>
-        <translation>ローカライズ</translation>
+        <translation>Localização</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtlanguageoptionpage.ui" line="43"/>
         <source>Locale</source>
-        <translation>ロケール</translation>
+        <translation>Idioma</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtlanguageoptionpage.ui" line="53"/>
         <source>Use system default</source>
-        <translation>システムの既定を使用</translation>
+        <translation>Usar o padrão do sistema</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtlanguageoptionpage.ui" line="98"/>
         <source>These settings take effect after restarting the application.</source>
-        <translation>これらの設定は、アプリケーションを再起動した後に有効になります。</translation>
+        <translation>Estas configurações entram em vigor depois de reiniciar o aplicativo.</translation>
     </message>
 </context>
 <context>
@@ -509,32 +481,32 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../misc/recentmenumanager.cpp" line="35"/>
         <source>&amp;Recent</source>
-        <translation>最近使ったファイル(&amp;R)</translation>
+        <translation>&amp;Recentes</translation>
     </message>
     <message>
         <location filename="../misc/recentmenumanager.cpp" line="39"/>
         <source>&amp;Clear list</source>
-        <translation>リストを消去(&amp;C)</translation>
+        <translation>&amp;Limpar lista</translation>
     </message>
     <message>
         <location filename="../misc/recentmenumanager.cpp" line="145"/>
         <source>Recently opened files - </source>
-        <translation>最近開いたファイル - </translation>
+        <translation>Arquivos abertos recentemente - </translation>
     </message>
     <message>
         <location filename="../misc/recentmenumanager.cpp" line="146"/>
         <source>The selected file can&apos;t be found anymore. Do you want to delete the obsolete entry from the list?</source>
-        <translation>選択したファイルは見つかりません。リストから古いエントリを削除しますか?</translation>
+        <translation>O arquivo selecionado não pode mais ser encontrado. Deseja excluir a entrada obsoleta da lista?</translation>
     </message>
     <message>
         <location filename="../misc/recentmenumanager.cpp" line="149"/>
         <source>keep entry</source>
-        <translation>エントリを保持</translation>
+        <translation>manter entrada</translation>
     </message>
     <message>
         <location filename="../misc/recentmenumanager.cpp" line="150"/>
         <source>delete entry</source>
-        <translation>エントリを削除</translation>
+        <translation>excluir entrada</translation>
     </message>
 </context>
 <context>
@@ -542,28 +514,28 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../settingsdialog/settingsdialog.ui" line="14"/>
         <source>Settings</source>
-        <translation>設定</translation>
+        <translation>Configurações</translation>
     </message>
     <message>
         <location filename="../settingsdialog/settingsdialog.ui" line="75"/>
         <location filename="../settingsdialog/settingsdialog.cpp" line="153"/>
         <source>No category selected</source>
-        <translation>カテゴリーが選択されていません</translation>
+        <translation>Nenhuma categoria selecionada</translation>
     </message>
     <message>
         <location filename="../settingsdialog/settingsdialog.ui" line="93"/>
         <source>Filter</source>
-        <translation>フィルター</translation>
+        <translation>Filtrar</translation>
     </message>
     <message>
         <location filename="../settingsdialog/settingsdialog.ui" line="134"/>
         <source>Abort</source>
-        <translation>中止</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <location filename="../settingsdialog/settingsdialog.ui" line="148"/>
         <source>Apply</source>
-        <translation>適用</translation>
+        <translation>Aplicar</translation>
     </message>
     <message>
         <location filename="../settingsdialog/settingsdialog.ui" line="159"/>
@@ -573,12 +545,12 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../settingsdialog/settingsdialog.cpp" line="320"/>
         <source>&lt;p&gt;&lt;b&gt;Errors occurred when applying changes:&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;変更の適用中にエラーが発生しました :&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Ocorreram erros ao aplicar as alterações:&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;</translation>
     </message>
     <message>
         <location filename="../settingsdialog/settingsdialog.cpp" line="325"/>
         <source>unknown error</source>
-        <translation>不明なエラー</translation>
+        <translation>erro desconhecido</translation>
     </message>
 </context>
 <context>
@@ -586,12 +558,12 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../settingsdialog/qtsettings.cpp" line="696"/>
         <source>active</source>
-        <translation>アクティブ</translation>
+        <translation>ativo</translation>
     </message>
     <message>
         <location filename="../settingsdialog/qtsettings.cpp" line="716"/>
         <source>none available</source>
-        <translation>利用可能なものはありません</translation>
+        <translation>nenhum disponível</translation>
     </message>
 </context>
 <context>
@@ -599,12 +571,12 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../setup/updater.cpp" line="1304"/>
         <source>Unable to determine the application directory.</source>
-        <translation>アプリケーションディレクトリを特定できません。</translation>
+        <translation>Não foi possível determinar o diretório do aplicativo.</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1311"/>
         <source>The directory where the executable is stored (%1) is not writable.</source>
-        <translation>実行可能ファイルが保存されているディレクトリ (%1) は書き込み可能ではありません。</translation>
+        <translation>O diretório onde o executável está armazenado (%1) não permite gravação.</translation>
     </message>
 </context>
 <context>
@@ -612,201 +584,193 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../setup/updater.cpp" line="445"/>
         <source>checking …</source>
-        <translation>確認中 …</translation>
+        <translation>verificando…</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="449"/>
         <source>unable to check: %1</source>
-        <translation>確認できません : %1</translation>
+        <translation>não foi possível verificar: %1</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="453"/>
         <source>new version available: %1 (last checked: %2)</source>
-        <translation>新しいバージョンが利用可能です : %1 (最終確認日: %2)</translation>
+        <translation>nova versão disponível: %1 (última verificação: %2)</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="455"/>
         <source>no new version available, latest release is: %1 (last checked: %2)</source>
-        <translation>新しいバージョンはありません。最新リリースは : %1 です。 (最終確認 : %2)</translation>
+        <translation>nenhuma nova versão disponível, a versão mais recente é: %1 (última verificação: %2)</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="459"/>
         <source>unknown</source>
-        <translation>不明</translation>
+        <translation>desconhecido</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="497"/>
         <source>at offset %1</source>
-        <translation>オフセット %1</translation>
+        <translation>no deslocamento %1</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="509"/>
         <source>This build of the application does not support checking for updates.</source>
-        <translation>このアプリケーションのビルドでは、更新の確認はサポートされていません。</translation>
+        <translation>Esta compilação do aplicativo não oferece suporte à verificação de atualizações.</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="561"/>
         <source>Unable to parse releases: </source>
-        <translation>リリースを解析できません : </translation>
+        <translation>Não foi possível analisar as versões: </translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="641"/>
         <source>Unable to request releases: </source>
-        <translation>リリースをリクエストできません : </translation>
+        <translation>Não foi possível solicitar as versões: </translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="672"/>
         <source>Unable to parse release: </source>
-        <translation>リリースを解析できません : </translation>
+        <translation>Não foi possível analisar a versão: </translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="688"/>
         <source>Unable to request release: </source>
-        <translation>リリースをリクエストできません : </translation>
+        <translation>Não foi possível solicitar a versão: </translation>
     </message>
 </context>
 <context>
     <name>QtUtilities::UpdateOptionPage</name>
     <message>
-        <location filename="../setup/updater.cpp" line="1582"/>
+        <location filename="../setup/updater.cpp" line="1585"/>
         <source>Checking for updates is not supported on this platform.</source>
-        <translation>このプラットフォームでは更新の確認はサポートされていません。</translation>
+        <translation>A verificação de atualizações não é compatível com esta plataforma.</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1584"/>
+        <location filename="../setup/updater.cpp" line="1587"/>
         <source>This build of %1 has automatic updates disabled. You may update the application in an automated way via your package manager, though.</source>
-        <translation>このビルドの %1 では自動更新が無効になっています。ただし、パッケージマネージャーを使用してアプリケーションを自動的に更新することは可能です。</translation>
+        <translation>Esta compilação do %1 está com as atualizações automáticas desativadas. Mesmo assim, você pode atualizar o aplicativo de forma automatizada pelo gerenciador de pacotes.</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1605"/>
+        <location filename="../setup/updater.cpp" line="1608"/>
         <source>no new version available for download</source>
-        <translation>ダウンロードできる新しいバージョンはありません</translation>
+        <translation>nenhuma nova versão disponível para download</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1606"/>
+        <location filename="../setup/updater.cpp" line="1609"/>
         <source>latest version provides no build for the current platform yet</source>
-        <translation>最新バージョンでは、現在のプラットフォーム用のビルドはまだ提供されていません</translation>
+        <translation>a versão mais recente ainda não tem compilação para a plataforma atual</translation>
     </message>
     <message>
-        <source>new version available but no build for the current platform present yet</source>
-        <translation type="vanished">新しいバージョンが利用可能ですが、現在のプラットフォーム用のビルドはまだ存在しません</translation>
-    </message>
-    <message>
-        <location filename="../setup/updater.cpp" line="1610"/>
+        <location filename="../setup/updater.cpp" line="1613"/>
         <source>for latest build: </source>
-        <translation>最新ビルド : </translation>
+        <translation>para a compilação mais recente: </translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1616"/>
+        <location filename="../setup/updater.cpp" line="1619"/>
         <source>Update to latest available build</source>
-        <translation>最新ビルドに更新</translation>
+        <translation>Atualizar para a compilação mais recente disponível</translation>
     </message>
     <message>
         <location filename="../setup/updateoptionpage.ui" line="6"/>
         <source>Updating</source>
-        <translation>更新中</translation>
+        <translation>Atualizando</translation>
     </message>
     <message>
         <location filename="../setup/updateoptionpage.ui" line="20"/>
         <source>Check interval</source>
-        <translation>チェック間隔</translation>
+        <translation>Intervalo de verificação</translation>
     </message>
     <message>
         <location filename="../setup/updateoptionpage.ui" line="38"/>
-        <location filename="../setup/updateoptionpage.ui" line="58"/>
-        <location filename="../setup/updateoptionpage.ui" line="216"/>
+        <location filename="../setup/updateoptionpage.ui" line="61"/>
+        <location filename="../setup/updateoptionpage.ui" line="222"/>
         <source>unknown</source>
-        <translation>不明</translation>
+        <translation>desconhecido</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="70"/>
+        <location filename="../setup/updateoptionpage.ui" line="76"/>
         <source>Check for new versions regularly</source>
-        <translation>新しいバージョンを定期的に確認する</translation>
+        <translation>Verificar novas versões regularmente</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="80"/>
+        <location filename="../setup/updateoptionpage.ui" line="86"/>
         <source>Download</source>
-        <translation>ダウンロード</translation>
+        <translation>Baixar</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="95"/>
+        <location filename="../setup/updateoptionpage.ui" line="101"/>
         <source>only on startup</source>
-        <translation>起動時のみ</translation>
+        <translation>somente ao iniciar</translation>
     </message>
     <message>
-        <source> minutes</source>
-        <translation type="vanished"> 分</translation>
-    </message>
-    <message>
-        <location filename="../setup/updateoptionpage.ui" line="98"/>
+        <location filename="../setup/updateoptionpage.ui" line="104"/>
         <source>every </source>
-        <translation>毎 </translation>
+        <translation>a cada </translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="109"/>
+        <location filename="../setup/updateoptionpage.ui" line="115"/>
         <source>minutes</source>
-        <translation>分</translation>
+        <translation>minutos</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="114"/>
+        <location filename="../setup/updateoptionpage.ui" line="120"/>
         <source>hours</source>
-        <translation>時間</translation>
+        <translation>horas</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="119"/>
+        <location filename="../setup/updateoptionpage.ui" line="125"/>
         <source>days</source>
-        <translation>日</translation>
+        <translation>dias</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="144"/>
+        <location filename="../setup/updateoptionpage.ui" line="150"/>
         <source>Check for new version</source>
-        <translation>新しいバージョンの確認</translation>
+        <translation>Verificar nova versão</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="154"/>
+        <location filename="../setup/updateoptionpage.ui" line="160"/>
         <source>Show release notes</source>
-        <translation>リリースノートを表示</translation>
+        <translation>Mostrar notas da versão</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="164"/>
-        <location filename="../setup/updater.cpp" line="1615"/>
+        <location filename="../setup/updateoptionpage.ui" line="170"/>
+        <location filename="../setup/updater.cpp" line="1618"/>
         <source>Update to latest version</source>
-        <translation>最新バージョンに更新</translation>
+        <translation>Atualizar para a versão mais recente</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="189"/>
+        <location filename="../setup/updateoptionpage.ui" line="195"/>
         <source>Version in use</source>
-        <translation>使用中のバージョン</translation>
+        <translation>Versão em uso</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="199"/>
+        <location filename="../setup/updateoptionpage.ui" line="205"/>
         <source>Consider pre-releases</source>
-        <translation>プレリリース版を含める</translation>
+        <translation>Considerar pré-lançamentos</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="206"/>
+        <location filename="../setup/updateoptionpage.ui" line="212"/>
         <source>Latest version</source>
-        <translation>最新バージョン</translation>
+        <translation>Versão mais recente</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="232"/>
+        <location filename="../setup/updateoptionpage.ui" line="238"/>
         <source>Pre-releases</source>
-        <translation>プレリリース</translation>
+        <translation>Pré-lançamentos</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="242"/>
+        <location filename="../setup/updateoptionpage.ui" line="248"/>
         <source>Consider drafts</source>
-        <translation>ベータ版を含める</translation>
+        <translation>Considerar rascunhos</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="295"/>
+        <location filename="../setup/updateoptionpage.ui" line="307"/>
         <source>Abort</source>
-        <translation>中止</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="305"/>
+        <location filename="../setup/updateoptionpage.ui" line="317"/>
         <source>Restart to apply</source>
-        <translation>再起動して適用</translation>
+        <translation>Reiniciar para aplicar</translation>
     </message>
 </context>
 <context>
@@ -814,110 +778,110 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../setup/updater.cpp" line="812"/>
         <source>Update in progress …</source>
-        <translation>更新の進捗状況 …</translation>
+        <translation>Atualização em andamento…</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="812"/>
         <source>Update done</source>
-        <translation>更新完了</translation>
+        <translation>Atualização concluída</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="812"/>
         <source>Update failed</source>
-        <translation>更新失敗</translation>
+        <translation>Falha na atualização</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="872"/>
         <source>This build of the application does not support self-updating.</source>
-        <translation>このアプリケーションのビルドでは、自己更新はサポートされていません。</translation>
+        <translation>Esta compilação do aplicativo não oferece suporte à atualização automática.</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="931"/>
         <source>Downloading %1</source>
-        <translation>ダウンロード中 %1</translation>
+        <translation>Baixando %1</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="950"/>
         <source>Waiting for signature download …</source>
-        <translation>署名のダウンロードを待っています...</translation>
+        <translation>Aguardando o download da assinatura…</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="981"/>
         <source>Unable to download signature: </source>
-        <translation>署名をダウンロードできません : </translation>
+        <translation>Não foi possível baixar a assinatura: </translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="989"/>
         <source>Extracting …</source>
-        <translation>抽出中 …</translation>
+        <translation>Extraindo…</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1005"/>
         <source>Unable to download update: </source>
-        <translation>更新をダウンロードできません : </translation>
+        <translation>Não foi possível baixar a atualização: </translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1022"/>
         <source>Unable to determine application path.</source>
-        <translation>アプリケーション パスを判別できません。</translation>
+        <translation>Não foi possível determinar o caminho do aplicativo.</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1029"/>
         <source>Extraction was cancelled.</source>
-        <translation>抽出はキャンセルされました。</translation>
+        <translation>A extração foi cancelada.</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1078"/>
         <source>Unable to create new executable under &quot;%1&quot;: %2</source>
-        <translation>&quot;%1&quot; の下に新しい実行ファイルを作成できません : %2</translation>
+        <translation>Não foi possível criar o novo executável em &quot;%1&quot;: %2</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1083"/>
         <source>Unable to write new executable under &quot;%1&quot;: %2</source>
-        <translation>&quot;%1&quot; の下に新しい実行ファイルを書き込めません : %2</translation>
+        <translation>Não foi possível gravar o novo executável em &quot;%1&quot;: %2</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1088"/>
         <source>Unable to make new binary under &quot;%1&quot; executable.</source>
-        <translation>&quot;%1&quot; の下に新しいバイナリを実行可能ファイルとして作成できません。</translation>
+        <translation>Não foi possível tornar executável o novo binário em &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1097"/>
         <source>Unable to open downloaded archive: %1</source>
-        <translation>ダウンロードしたアーカイブを開けません : %1</translation>
+        <translation>Não foi possível abrir o arquivo baixado: %1</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1107"/>
         <source>Unable to verify whether downloaded binary is valid: %1</source>
-        <translation>ダウンロードしたバイナリが有効かどうかを確認できません : %1</translation>
+        <translation>Não foi possível verificar se o binário baixado é válido: %1</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1125"/>
         <source>Unable to move current executable to &quot;%1&quot;: %2</source>
-        <translation>現在の実行ファイルを &quot;%1&quot; に移動できません : %2</translation>
+        <translation>Não foi possível mover o executável atual para &quot;%1&quot;: %2</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1133"/>
         <source>Unable to rename new executable &quot;%1&quot; to &quot;%2&quot;: %3</source>
-        <translation>新しい実行ファイル &quot;%1&quot; の名前を &quot;%2&quot; に変更できません : %3</translation>
+        <translation>Não foi possível renomear o novo executável &quot;%1&quot; para &quot;%2&quot;: %3</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1139"/>
         <source>Unable to find executable in downloaded archive.</source>
-        <translation>ダウンロードしたアーカイブ内に実行ファイルが見つかりません。</translation>
+        <translation>Não foi possível encontrar o executável no arquivo baixado.</translation>
     </message>
     <message>
         <location filename="../setup/updater.cpp" line="1157"/>
         <source>Update stored under: %1</source>
-        <translation>更新の保存先 : %1</translation>
+        <translation>Atualização armazenada em: %1</translation>
     </message>
 </context>
 <context>
     <name>QtUtilities::VerificationErrorMessageBox</name>
     <message>
-        <location filename="../setup/updater.cpp" line="1657"/>
+        <location filename="../setup/updater.cpp" line="1661"/>
         <source>&lt;p&gt;The signature of the downloaded executable could not be verified: %1&lt;/p&gt;</source>
-        <translation>&lt;p&gt;ダウンロードした実行ファイルの署名を検証できませんでした : %1&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Não foi possível verificar a assinatura do executável baixado: %1&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -925,7 +889,7 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../misc/dialogutils.cpp" line="36"/>
         <source>Unsaved - %1</source>
-        <translation>未保存 - %1</translation>
+        <translation>Não salvo - %1</translation>
     </message>
     <message>
         <location filename="../misc/dialogutils.cpp" line="39"/>
@@ -935,7 +899,7 @@ These settings might be overwritten by your Qt platform integration plugin and h
     <message>
         <location filename="../misc/dialogutils.cpp" line="44"/>
         <source>*Unsaved - %1</source>
-        <translation>*未保存 - %1</translation>
+        <translation>*Não salvo - %1</translation>
     </message>
     <message>
         <location filename="../misc/dialogutils.cpp" line="47"/>

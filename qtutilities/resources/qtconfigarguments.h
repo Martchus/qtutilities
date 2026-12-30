@@ -33,6 +33,12 @@
 #define QT_UTILITIES_DEFAULT_QQC2_STYLE_QSTRING QStringLiteral(QT_UTILITIES_DEFAULT_QQC2_STYLE)
 #endif
 
+/*!
+ * \def QT_UTILITIES_DEFAULT_QQC2_STYLE
+ * \brief Evaluates to the default Qt Quick Controls 2 style.
+ * \todo Move header-only Qt Quick feature to qtquickutilities in v7.
+ */
+
 #endif
 
 namespace CppUtilities {
@@ -100,6 +106,7 @@ inline bool QtConfigArguments::areQtGuiArgsPresent() const
 #ifdef QT_UTILITIES_GUI_QTQUICK
 /*!
  * \brief Applies settings the for Qt Quick GUI.
+ * \todo Move header-only Qt Quick feature to qtquickutilities in v7.
  */
 inline void QtConfigArguments::applySettingsForQuickGui() const
 {

@@ -12,7 +12,7 @@ QT_FORWARD_DECLARE_CLASS(QFileDialog)
 
 namespace QtUtilities {
 
-class QT_UTILITIES_EXPORT FileDialog : public QObject {
+class QT_QUICK_UTILITIES_EXPORT FileDialog : public QObject {
     Q_OBJECT
     QML_ELEMENT
 
@@ -115,7 +115,7 @@ private:
     QFileDialog *m_dialog = nullptr;
 };
 
-class QT_UTILITIES_EXPORT FolderDialog : public QObject {
+class QT_QUICK_UTILITIES_EXPORT FolderDialog : public QObject {
     Q_OBJECT
     QML_ELEMENT
 

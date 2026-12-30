@@ -50,7 +50,7 @@
 </translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1578"/>
+        <location filename="../setup/updater.cpp" line="1580"/>
         <source>Updating</source>
         <translation>Mise à jour</translation>
     </message>
@@ -92,27 +92,27 @@
         <translation>nom de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="137"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="140"/>
         <source>version</source>
         <translation>version</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="163"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="169"/>
         <source>description</source>
         <translation>description</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="185"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="194"/>
         <source>website link</source>
         <translation>lien du site web</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="226"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="238"/>
         <source>creators</source>
         <translation>créateurs</translation>
     </message>
     <message>
-        <location filename="../aboutdialog/aboutdialog.ui" line="253"/>
+        <location filename="../aboutdialog/aboutdialog.ui" line="268"/>
         <source>Using Qt</source>
         <translation>Utilise Qt</translation>
     </message>
@@ -141,7 +141,7 @@
     <name>QtUtilities::EnterPasswordDialog</name>
     <message>
         <location filename="../enterpassworddialog/enterpassworddialog.ui" line="12"/>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="51"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="54"/>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="183"/>
         <location filename="../enterpassworddialog/enterpassworddialog.cpp" line="198"/>
         <source>Enter the password</source>
@@ -168,42 +168,42 @@
         <translation type="vanished">ne pas utiliser de mot de passe</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="64"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="71"/>
         <source>User name</source>
         <translation>Nom d&apos;utilisateur</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="86"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="93"/>
         <source>Password</source>
         <translation>Mot de passe</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="102"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="109"/>
         <source>Repeat password</source>
         <translation>Répétez le mot de passe</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="130"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="137"/>
         <source>Show password</source>
         <translation>Afficher le mot de passe</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="137"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="144"/>
         <source>Don&apos;t use a password</source>
         <translation>Ne pas utiliser de mot de passe</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="213"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="223"/>
         <source>Capslock is active</source>
         <translation>Le verrouillage majuscule est activé</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="239"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="249"/>
         <source>Abort</source>
         <translation>Abandonner</translation>
     </message>
     <message>
-        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="253"/>
+        <location filename="../enterpassworddialog/enterpassworddialog.ui" line="263"/>
         <source>Confirm</source>
         <translation>Confirmer</translation>
     </message>
@@ -302,12 +302,12 @@
         <translation>Erreur lors de la lecture de la palette</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="206"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="208"/>
         <source>Save palette</source>
         <translation>Enregistrer la palette</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="214"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="216"/>
         <source>Error writing palette</source>
         <translation>Erreur lors de l&apos;écriture de la palette</translation>
     </message>
@@ -315,22 +315,22 @@
 <context>
     <name>QtUtilities::PaletteModel</name>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="417"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="421"/>
         <source>Color Role</source>
         <translation>Rôle de la couleur</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="419"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="423"/>
         <source>Active</source>
         <translation>Actif</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="421"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="425"/>
         <source>Inactive</source>
         <translation>Inactif</translation>
     </message>
     <message>
-        <location filename="../paletteeditor/paletteeditor.cpp" line="423"/>
+        <location filename="../paletteeditor/paletteeditor.cpp" line="427"/>
         <source>Disabled</source>
         <translation>Désactivé</translation>
     </message>
@@ -448,22 +448,22 @@ Ils peuvent être écrasés par votre plug-in d&apos;intégration de plateforme 
         <translation>Moteurs SSL</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="149"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="158"/>
         <source>Application path</source>
         <translation>Chemin de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="97"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="100"/>
         <source>Settings file path</source>
         <translation>Chemin du fichier de paramètres</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="104"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="107"/>
         <source>Platform</source>
         <translation>Plateforme</translation>
     </message>
     <message>
-        <location filename="../settingsdialog/qtenvoptionpage.ui" line="195"/>
+        <location filename="../settingsdialog/qtenvoptionpage.ui" line="204"/>
         <source>These settings take effect after restarting the application.</source>
         <translation>Ces paramètres prendront effet après le redémarrage de l&apos;application.</translation>
     </message>
@@ -660,32 +660,32 @@ Ils peuvent être écrasés par votre plug-in d&apos;intégration de plateforme 
 <context>
     <name>QtUtilities::UpdateOptionPage</name>
     <message>
-        <location filename="../setup/updater.cpp" line="1582"/>
+        <location filename="../setup/updater.cpp" line="1585"/>
         <source>Checking for updates is not supported on this platform.</source>
         <translation>La recherche de mises à jour n&apos;est pas prise en charge sur cette plateforme.</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1584"/>
+        <location filename="../setup/updater.cpp" line="1587"/>
         <source>This build of %1 has automatic updates disabled. You may update the application in an automated way via your package manager, though.</source>
         <translation>Cette version de %1 a les mises à jour automatiques désactivées. Vous pouvez cependant mettre à jour l&apos;application de manière automatisée via votre gestionnaire de paquets.</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1605"/>
+        <location filename="../setup/updater.cpp" line="1608"/>
         <source>no new version available for download</source>
         <translation>aucune nouvelle version disponible au téléchargement</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1606"/>
+        <location filename="../setup/updater.cpp" line="1609"/>
         <source>latest version provides no build for the current platform yet</source>
         <translation>la dernière version ne propose pas encore de build pour la plateforme actuelle</translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1610"/>
+        <location filename="../setup/updater.cpp" line="1613"/>
         <source>for latest build: </source>
         <translation>pour le dernier build : </translation>
     </message>
     <message>
-        <location filename="../setup/updater.cpp" line="1616"/>
+        <location filename="../setup/updater.cpp" line="1619"/>
         <source>Update to latest available build</source>
         <translation>Mettre à jour vers le dernier build disponible</translation>
     </message>
@@ -701,23 +701,23 @@ Ils peuvent être écrasés par votre plug-in d&apos;intégration de plateforme 
     </message>
     <message>
         <location filename="../setup/updateoptionpage.ui" line="38"/>
-        <location filename="../setup/updateoptionpage.ui" line="58"/>
-        <location filename="../setup/updateoptionpage.ui" line="216"/>
+        <location filename="../setup/updateoptionpage.ui" line="61"/>
+        <location filename="../setup/updateoptionpage.ui" line="222"/>
         <source>unknown</source>
         <translation>inconnu</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="70"/>
+        <location filename="../setup/updateoptionpage.ui" line="76"/>
         <source>Check for new versions regularly</source>
         <translation>Vérifier régulièrement les nouvelles versions</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="80"/>
+        <location filename="../setup/updateoptionpage.ui" line="86"/>
         <source>Download</source>
         <translation>Télécharger</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="95"/>
+        <location filename="../setup/updateoptionpage.ui" line="101"/>
         <source>only on startup</source>
         <translation>uniquement au démarrage</translation>
     </message>
@@ -726,73 +726,73 @@ Ils peuvent être écrasés par votre plug-in d&apos;intégration de plateforme 
         <translation type="vanished"> minutes</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="98"/>
+        <location filename="../setup/updateoptionpage.ui" line="104"/>
         <source>every </source>
         <translation>tous les </translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="109"/>
+        <location filename="../setup/updateoptionpage.ui" line="115"/>
         <source>minutes</source>
         <translation>minutes</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="114"/>
+        <location filename="../setup/updateoptionpage.ui" line="120"/>
         <source>hours</source>
         <translation>heures</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="119"/>
+        <location filename="../setup/updateoptionpage.ui" line="125"/>
         <source>days</source>
         <translation>jours</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="144"/>
+        <location filename="../setup/updateoptionpage.ui" line="150"/>
         <source>Check for new version</source>
         <translation>Vérifier les nouvelles versions</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="154"/>
+        <location filename="../setup/updateoptionpage.ui" line="160"/>
         <source>Show release notes</source>
         <translation>Afficher les notes de version</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="164"/>
-        <location filename="../setup/updater.cpp" line="1615"/>
+        <location filename="../setup/updateoptionpage.ui" line="170"/>
+        <location filename="../setup/updater.cpp" line="1618"/>
         <source>Update to latest version</source>
         <translation>Mettre à jour vers la dernière version</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="189"/>
+        <location filename="../setup/updateoptionpage.ui" line="195"/>
         <source>Version in use</source>
         <translation>Version utilisée</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="199"/>
+        <location filename="../setup/updateoptionpage.ui" line="205"/>
         <source>Consider pre-releases</source>
         <translation>Inclure les pré-versions</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="206"/>
+        <location filename="../setup/updateoptionpage.ui" line="212"/>
         <source>Latest version</source>
         <translation>Dernière version</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="232"/>
+        <location filename="../setup/updateoptionpage.ui" line="238"/>
         <source>Pre-releases</source>
         <translation>Pré-versions</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="242"/>
+        <location filename="../setup/updateoptionpage.ui" line="248"/>
         <source>Consider drafts</source>
         <translation>Inclure les brouillons</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="295"/>
+        <location filename="../setup/updateoptionpage.ui" line="307"/>
         <source>Abort</source>
         <translation>Abandonner</translation>
     </message>
     <message>
-        <location filename="../setup/updateoptionpage.ui" line="305"/>
+        <location filename="../setup/updateoptionpage.ui" line="317"/>
         <source>Restart to apply</source>
         <translation>Redémarrer pour appliquer</translation>
     </message>
@@ -907,7 +907,7 @@ Ils peuvent être écrasés par votre plug-in d&apos;intégration de plateforme 
 <context>
     <name>QtUtilities::VerificationErrorMessageBox</name>
     <message>
-        <location filename="../setup/updater.cpp" line="1657"/>
+        <location filename="../setup/updater.cpp" line="1661"/>
         <source>&lt;p&gt;The signature of the downloaded executable could not be verified: %1&lt;/p&gt;</source>
         <translation>&lt;p&gt;La signature de l&apos;exécutable téléchargé n&apos;a pas pu être vérifiée : %1&lt;/p&gt;</translation>
     </message>
