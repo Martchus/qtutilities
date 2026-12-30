@@ -21,6 +21,9 @@ if (QUICK_GUI_WIDGETS_DIALOGS)
     list(APPEND ADDITIONAL_QT_MODULES Widgets)
 endif ()
 
+# use c++utilities headers
+use_cpp_utilities(ONLY_HEADERS VISIBILITY PUBLIC)
+
 # include modules to apply configuration
 include(BasicConfig)
 include(QtGuiConfig)
